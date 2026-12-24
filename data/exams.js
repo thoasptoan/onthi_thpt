@@ -3,6 +3,338 @@
 // =========================================================================
 const DEFAULT_EXAMS = [
   {
+    "id": "exam-2026-l2-0110",
+    "title": "Đề chính thức Kỳ thi TN THPT năm 2026 — Lần 2 — Môn Toán (Mã đề 0110)",
+    "subject": "Toán học",
+    "durationMinutes": 90,
+    "badge": "Đề chính thức 2026 Lần 2 • Mã 0110",
+    "description": "Đề thi chính thức Kỳ thi TN THPT năm 2026 - Lần 2 của Bộ GD&ĐT (Mã đề 0110, 90 phút) gồm đủ 3 phần: 12 câu TN nhiều lựa chọn, 4 câu Đúng/Sai và 6 câu trả lời ngắn, kèm đáp án chính thức và lời giải chi tiết.",
+    "scoring": {
+      "part1PerQ": 0.25,
+      "part2Scale": [
+        0,
+        0.1,
+        0.25,
+        0.5,
+        1.0
+      ],
+      "part3PerQ": 0.5
+    },
+    "part1": [
+      {
+        "id": "e26l2-q1",
+        "question": "Phương trình $\\sin x = 0$ có tập nghiệm là",
+        "options": [
+          "$S = \\left\\{-\\dfrac{\\pi}{2} + k2\\pi \\mid k \\in \\mathbb{Z}\\right\\}$.",
+          "$S = \\{k\\pi \\mid k \\in \\mathbb{Z}\\}$.",
+          "$S = \\{k2\\pi \\mid k \\in \\mathbb{Z}\\}$.",
+          "$S = \\left\\{\\dfrac{\\pi}{2} + k2\\pi \\mid k \\in \\mathbb{Z}\\right\\}$."
+        ],
+        "answer": 1,
+        "explanation": "Phương trình $\\sin x = 0 \\Leftrightarrow x = k\\pi \\ (k \\in \\mathbb{Z})$.<br>Tập nghiệm là $S = \\{k\\pi \\mid k \\in \\mathbb{Z}\\}$. Chọn <b>B</b>."
+      },
+      {
+        "id": "e26l2-q2",
+        "question": "Sau khi khảo sát về mức lương khởi điểm (đơn vị: triệu đồng) của $20$ công nhân, người ta thu được mẫu số liệu ghép nhóm như sau. Khoảng biến thiên của mẫu số liệu ghép nhóm đó bằng",
+        "visualHtml": "<div class=\"my-3 overflow-x-auto\">\n  <table class=\"w-full max-w-xl mx-auto border-collapse border border-slate-300 text-xs sm:text-sm text-center bg-white\">\n    <tbody>\n      <tr class=\"bg-slate-50 font-semibold\">\n        <td class=\"border border-slate-300 px-2.5 py-2 text-left\">Mức lương</td>\n        <td class=\"border border-slate-300 px-2 py-2\">$[5; 6)$</td>\n        <td class=\"border border-slate-300 px-2 py-2\">$[6; 7)$</td>\n        <td class=\"border border-slate-300 px-2 py-2\">$[7; 8)$</td>\n        <td class=\"border border-slate-300 px-2 py-2\">$[8; 9)$</td>\n        <td class=\"border border-slate-300 px-2 py-2\">$[9; 10)$</td>\n        <td class=\"border border-slate-300 px-2 py-2\">$[10; 11)$</td>\n      </tr>\n      <tr>\n        <td class=\"border border-slate-300 px-2.5 py-2 font-semibold text-left bg-slate-50\">Tần số</td>\n        <td class=\"border border-slate-300 px-2 py-2\">$4$</td>\n        <td class=\"border border-slate-300 px-2 py-2\">$5$</td>\n        <td class=\"border border-slate-300 px-2 py-2\">$5$</td>\n        <td class=\"border border-slate-300 px-2 py-2\">$3$</td>\n        <td class=\"border border-slate-300 px-2 py-2\">$2$</td>\n        <td class=\"border border-slate-300 px-2 py-2\">$1$</td>\n      </tr>\n    </tbody>\n  </table>\n</div>",
+        "options": [
+          "$6$.",
+          "$1$.",
+          "$7{,}35$.",
+          "$1{,}42$."
+        ],
+        "answer": 0,
+        "explanation": "Khoảng biến thiên của mẫu số liệu ghép nhóm là hiệu giữa đầu mút phải của nhóm cuối cùng và đầu mút trái của nhóm đầu tiên:<br>$R = 11 - 5 = 6$. Chọn <b>A</b>."
+      },
+      {
+        "id": "e26l2-q3",
+        "question": "Trong không gian với hệ tọa độ $Oxyz$, phương trình của đường thẳng đi qua điểm $A(1; 3; -5)$ và có một vectơ chỉ phương $\\vec{u} = (2; -1; 3)$ là",
+        "options": [
+          "$\\dfrac{x - 1}{2} = \\dfrac{y + 3}{-1} = \\dfrac{z - 5}{3}$.",
+          "$\\dfrac{x - 1}{2} = \\dfrac{y + 3}{-1} = \\dfrac{z + 5}{3}$.",
+          "$\\dfrac{x - 1}{2} = \\dfrac{y - 3}{-1} = \\dfrac{z + 5}{3}$.",
+          "$\\dfrac{x - 1}{2} = \\dfrac{y - 3}{-1} = \\dfrac{z - 5}{3}$."
+        ],
+        "answer": 2,
+        "explanation": "Đường thẳng đi qua $A(1; 3; -5)$ và có VTCP $\\vec{u} = (2; -1; 3)$ có phương trình chính tắc:<br>$\\dfrac{x - 1}{2} = \\dfrac{y - 3}{-1} = \\dfrac{z + 5}{3}$. Chọn <b>C</b>."
+      },
+      {
+        "id": "e26l2-q4",
+        "question": "Cho hàm số $f(x)$ liên tục trên $\\mathbb{R}$ có một nguyên hàm là $F(x)$ thỏa mãn $F(1) = 3, F(2) = 9$. Phát biểu nào sau đây là đúng?",
+        "options": [
+          "$\\displaystyle\\int_1^2 f(x)\\,dx = 12$.",
+          "$\\displaystyle\\int_1^2 f(x)\\,dx = 3$.",
+          "$\\displaystyle\\int_1^2 f(x)\\,dx = 6$.",
+          "$\\displaystyle\\int_1^2 f(x)\\,dx = 27$."
+        ],
+        "answer": 2,
+        "explanation": "Áp dụng công thức Newton - Leibniz:<br>$\\displaystyle\\int_1^2 f(x)\\,dx = F(2) - F(1) = 9 - 3 = 6$. Chọn <b>C</b>."
+      },
+      {
+        "id": "e26l2-q5",
+        "question": "Cho hàm số $y = f(x) = \\dfrac{ax + 4}{3x + 1}$ (với $a > 12$). Đạo hàm của hàm số đã cho là",
+        "options": [
+          "$y' = \\dfrac{-a - 12}{(3x + 1)^2}$.",
+          "$y' = \\dfrac{a - 12}{(3x + 1)^2}$.",
+          "$y' = \\dfrac{a + 12}{(3x + 1)^2}$.",
+          "$y' = \\dfrac{12 - a}{(3x + 1)^2}$."
+        ],
+        "answer": 1,
+        "explanation": "Áp dụng công thức $\\left(\\dfrac{ax + b}{cx + d}\\right)' = \\dfrac{ad - bc}{(cx + d)^2}$:<br>$y' = \\dfrac{a\\cdot 1 - 4\\cdot 3}{(3x + 1)^2} = \\dfrac{a - 12}{(3x + 1)^2}$. Chọn <b>B</b>."
+      },
+      {
+        "id": "e26l2-q6",
+        "question": "Cho hàm số $f(x) = ax + b$ ($a, b \\in \\mathbb{R}, a \\neq 0$). Phát biểu nào sau đây là đúng?",
+        "options": [
+          "$\\displaystyle\\int 7f(x)\\,dx = 7 + \\displaystyle\\int f(x)\\,dx$.",
+          "$\\displaystyle\\int 7f(x)\\,dx = 7\\displaystyle\\int f(x)\\,dx$.",
+          "$\\displaystyle\\int 7f(x)\\,dx = 7 - \\displaystyle\\int f(x)\\,dx$.",
+          "$\\displaystyle\\int 7f(x)\\,dx = -7\\displaystyle\\int f(x)\\,dx$."
+        ],
+        "answer": 1,
+        "explanation": "Theo tính chất cơ bản của nguyên hàm, với hằng số $k \\neq 0$: $\\displaystyle\\int k f(x)\\,dx = k\\displaystyle\\int f(x)\\,dx$.<br>Do đó $\\displaystyle\\int 7f(x)\\,dx = 7\\displaystyle\\int f(x)\\,dx$. Chọn <b>B</b>."
+      },
+      {
+        "id": "e26l2-q7",
+        "question": "Cho hàm số bậc ba $y = f(x)$ có bảng biến thiên trên đoạn $[-1; 2]$ như sau. Giá trị lớn nhất của hàm số đã cho trên đoạn $[-1; 2]$ bằng",
+        "visualHtml": "<div class=\"my-3 overflow-x-auto\">\n  <table class=\"mx-auto border-collapse border border-slate-400 text-sm bg-white min-w-[340px]\">\n    <tbody>\n      <tr>\n        <td class=\"border border-slate-400 px-3 py-1.5 font-semibold text-center bg-slate-50\">$x$</td>\n        <td class=\"border-t border-b border-slate-400 px-3 py-1.5 text-center\">$-1$</td>\n        <td class=\"border-t border-b border-slate-400 px-3 py-1.5\"></td>\n        <td class=\"border-t border-b border-slate-400 px-3 py-1.5 text-center\">$0$</td>\n        <td class=\"border-t border-b border-slate-400 px-3 py-1.5\"></td>\n        <td class=\"border-t border-b border-slate-400 px-3 py-1.5 text-center\">$1$</td>\n        <td class=\"border-t border-b border-slate-400 px-3 py-1.5\"></td>\n        <td class=\"border-t border-b border-r border-slate-400 px-3 py-1.5 text-center\">$2$</td>\n      </tr>\n      <tr>\n        <td class=\"border border-slate-400 px-3 py-1.5 font-semibold text-center bg-slate-50\">$f'(x)$</td>\n        <td class=\"border-t border-b border-slate-400\"></td>\n        <td class=\"border-t border-b border-slate-400 px-3 py-1.5 text-center font-bold\">$+$</td>\n        <td class=\"border-t border-b border-slate-400 px-3 py-1.5 text-center\">$0$</td>\n        <td class=\"border-t border-b border-slate-400 px-3 py-1.5 text-center font-bold\">$-$</td>\n        <td class=\"border-t border-b border-slate-400 px-3 py-1.5 text-center\">$0$</td>\n        <td class=\"border-t border-b border-slate-400 px-3 py-1.5 text-center font-bold\">$+$</td>\n        <td class=\"border-t border-b border-r border-slate-400\"></td>\n      </tr>\n      <tr>\n        <td class=\"border border-slate-400 px-3 py-4 font-semibold text-center bg-slate-50\">$f(x)$</td>\n        <td class=\"border-b border-slate-400 px-2 py-2 align-bottom text-center\">$-4$</td>\n        <td class=\"border-b border-slate-400 px-2 py-2 text-center text-indigo-600 font-bold text-lg\">↗</td>\n        <td class=\"border-b border-slate-400 px-2 py-2 align-top text-center\">$1$</td>\n        <td class=\"border-b border-slate-400 px-2 py-2 text-center text-rose-600 font-bold text-lg\">↘</td>\n        <td class=\"border-b border-slate-400 px-2 py-2 align-bottom text-center\">$0$</td>\n        <td class=\"border-b border-slate-400 px-2 py-2 text-center text-indigo-600 font-bold text-lg\">↗</td>\n        <td class=\"border-b border-r border-slate-400 px-2 py-2 align-top text-center\">$5$</td>\n      </tr>\n    </tbody>\n  </table>\n</div>",
+        "options": [
+          "$1$.",
+          "$5$.",
+          "$0$.",
+          "$-4$."
+        ],
+        "answer": 1,
+        "explanation": "Quan sát bảng biến thiên trên $[-1; 2]$: $f(-1) = -4;\\ f(0) = 1;\\ f(1) = 0;\\ f(2) = 5$.<br>Vậy giá trị lớn nhất của hàm số trên $[-1; 2]$ là $5$ (đạt tại $x = 2$). Chọn <b>B</b>."
+      },
+      {
+        "id": "e26l2-q8",
+        "question": "Sau khi khảo sát tổng số giờ xem truyền hình (đơn vị: giờ) của $100$ gia đình trong hai ngày nghỉ cuối tuần, người ta thu được mẫu số liệu ghép nhóm như sau. Giá trị trung bình của mẫu số liệu ghép nhóm đó bằng (làm tròn kết quả đến hàng phần mười)",
+        "visualHtml": "<div class=\"my-3 overflow-x-auto\">\n  <table class=\"w-full max-w-xl mx-auto border-collapse border border-slate-300 text-xs sm:text-sm text-center bg-white\">\n    <tbody>\n      <tr class=\"bg-slate-50 font-semibold\">\n        <td class=\"border border-slate-300 px-2.5 py-2 text-left\">Số giờ xem truyền hình</td>\n        <td class=\"border border-slate-300 px-2 py-2\">$[0; 2)$</td>\n        <td class=\"border border-slate-300 px-2 py-2\">$[2; 4)$</td>\n        <td class=\"border border-slate-300 px-2 py-2\">$[4; 6)$</td>\n        <td class=\"border border-slate-300 px-2 py-2\">$[6; 8)$</td>\n        <td class=\"border border-slate-300 px-2 py-2\">$[8; 10)$</td>\n      </tr>\n      <tr>\n        <td class=\"border border-slate-300 px-2.5 py-2 font-semibold text-left bg-slate-50\">Tần số</td>\n        <td class=\"border border-slate-300 px-2 py-2\">$20$</td>\n        <td class=\"border border-slate-300 px-2 py-2\">$35$</td>\n        <td class=\"border border-slate-300 px-2 py-2\">$30$</td>\n        <td class=\"border border-slate-300 px-2 py-2\">$10$</td>\n        <td class=\"border border-slate-300 px-2 py-2\">$5$</td>\n      </tr>\n    </tbody>\n  </table>\n</div>",
+        "options": [
+          "$3{,}9$.",
+          "$4{,}6$.",
+          "$2{,}1$.",
+          "$10$."
+        ],
+        "answer": 0,
+        "explanation": "Giá trị đại diện của các nhóm lần lượt là $c_1 = 1;\\ c_2 = 3;\\ c_3 = 5;\\ c_4 = 7;\\ c_5 = 9$.<br>Giá trị trung bình: $\\bar{x} = \\dfrac{1\\cdot 20 + 3\\cdot 35 + 5\\cdot 30 + 7\\cdot 10 + 9\\cdot 5}{100} = \\dfrac{390}{100} = 3{,}9$. Chọn <b>A</b>."
+      },
+      {
+        "id": "e26l2-q9",
+        "question": "Cho hình hộp $ABCD.A'B'C'D'$ (xem hình minh họa bên dưới). Vectơ nào sau đây cùng phương với vectơ $\\overrightarrow{A'D'}$?",
+        "visualHtml": "<div class=\"my-3 flex justify-center\">\n  <svg viewBox=\"0 0 260 170\" class=\"w-56 h-auto text-slate-800\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\">\n    <!-- Hidden edges -->\n    <line x1=\"78\" y1=\"122\" x2=\"188\" y2=\"122\" stroke-dasharray=\"4 3\" class=\"text-slate-500\"/>\n    <line x1=\"78\" y1=\"122\" x2=\"46\" y2=\"148\" stroke-dasharray=\"4 3\" class=\"text-slate-500\"/>\n    <line x1=\"78\" y1=\"122\" x2=\"94\" y2=\"38\" stroke-dasharray=\"4 3\" class=\"text-slate-500\"/>\n    <!-- Visible edges -->\n    <polygon points=\"62,64 172,64 156,148 46,148\"/>\n    <polyline points=\"62,64 94,38 204,38 172,64\"/>\n    <polyline points=\"204,38 188,122 156,148\"/>\n    <g fill=\"#0f172a\" stroke=\"none\" font-family=\"Times New Roman, serif\" font-style=\"italic\" font-size=\"14\" font-weight=\"bold\">\n      <text x=\"86\" y=\"31\">A'</text>\n      <text x=\"206\" y=\"34\">D'</text>\n      <text x=\"42\" y=\"66\">B'</text>\n      <text x=\"176\" y=\"68\">C'</text>\n      <text x=\"83\" y=\"116\">A</text>\n      <text x=\"193\" y=\"128\">D</text>\n      <text x=\"30\" y=\"160\">B</text>\n      <text x=\"158\" y=\"162\">C</text>\n    </g>\n  </svg>\n</div>",
+        "options": [
+          "$\\overrightarrow{BD}$.",
+          "$\\overrightarrow{AB}$.",
+          "$\\overrightarrow{AC}$.",
+          "$\\overrightarrow{AD}$."
+        ],
+        "answer": 3,
+        "explanation": "Trong hình hộp $ABCD.A'B'C'D'$, cạnh $A'D'$ song song và bằng cạnh $AD$. Do đó vectơ $\\overrightarrow{AD}$ cùng phương (và cùng hướng) với $\\overrightarrow{A'D'}$. Chọn <b>D</b>."
+      },
+      {
+        "id": "e26l2-q10",
+        "question": "Cho cấp số nhân $(u_n)$ có công bội $q$ với $u_1 = m$ và $u_2 = n$, trong đó $m > 2, n > 2m$. Phát biểu nào sau đây là đúng?",
+        "options": [
+          "$n = m\\cdot q$.",
+          "$m = n + q$.",
+          "$m = n\\cdot q$.",
+          "$n = m + q$."
+        ],
+        "answer": 0,
+        "explanation": "Theo định nghĩa cấp số nhân: $u_2 = u_1\\cdot q \\Rightarrow n = m\\cdot q$. Chọn <b>A</b>."
+      },
+      {
+        "id": "e26l2-q11",
+        "question": "Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình vuông và $SA$ vuông góc với $(ABCD)$. Đường thẳng $BC$ vuông góc với mặt phẳng nào trong các mặt phẳng sau đây?",
+        "visualHtml": "<div class=\"my-3 flex justify-center\">\n  <svg viewBox=\"0 0 240 185\" class=\"w-52 h-auto text-slate-800\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\">\n    <!-- Hidden edges -->\n    <line x1=\"82\" y1=\"130\" x2=\"188\" y2=\"130\" stroke-dasharray=\"4 3\" class=\"text-slate-500\"/>\n    <line x1=\"82\" y1=\"130\" x2=\"48\" y2=\"164\" stroke-dasharray=\"4 3\" class=\"text-slate-500\"/>\n    <line x1=\"82\" y1=\"130\" x2=\"82\" y2=\"28\" stroke-dasharray=\"4 3\" class=\"text-slate-500\"/>\n    <line x1=\"82\" y1=\"130\" x2=\"154\" y2=\"164\" stroke-dasharray=\"4 3\" class=\"text-slate-400\"/>\n    <line x1=\"48\" y1=\"164\" x2=\"188\" y2=\"130\" stroke-dasharray=\"4 3\" class=\"text-slate-400\"/>\n    <!-- Visible edges -->\n    <polyline points=\"48,164 154,164 188,130\"/>\n    <line x1=\"82\" y1=\"28\" x2=\"48\" y2=\"164\"/>\n    <line x1=\"82\" y1=\"28\" x2=\"154\" y2=\"164\"/>\n    <line x1=\"82\" y1=\"28\" x2=\"188\" y2=\"130\"/>\n    <g fill=\"#0f172a\" stroke=\"none\" font-family=\"Times New Roman, serif\" font-style=\"italic\" font-size=\"14\" font-weight=\"bold\">\n      <text x=\"78\" y=\"21\">S</text>\n      <text x=\"68\" y=\"128\">A</text>\n      <text x=\"33\" y=\"172\">B</text>\n      <text x=\"157\" y=\"174\">C</text>\n      <text x=\"193\" y=\"134\">D</text>\n    </g>\n  </svg>\n</div>",
+        "options": [
+          "$(SCD)$.",
+          "$(SAB)$.",
+          "$(SBC)$.",
+          "$(SBD)$."
+        ],
+        "answer": 1,
+        "explanation": "Do $ABCD$ là hình vuông nên $BC \\perp AB$. Mặt khác $SA \\perp (ABCD) \\Rightarrow SA \\perp BC$.<br>Vì $BC \\perp AB$ và $BC \\perp SA$ (với $AB, SA \\subset (SAB)$ cắt nhau tại $A$) nên $BC \\perp (SAB)$. Chọn <b>B</b>."
+      },
+      {
+        "id": "e26l2-q12",
+        "question": "Nguyên hàm của hàm số $f(x) = 3x^2 - \\cos x$ là",
+        "options": [
+          "$x^3 + \\sin x + C$.",
+          "$6x + \\sin x + C$.",
+          "$6x - \\sin x + C$.",
+          "$x^3 - \\sin x + C$."
+        ],
+        "answer": 3,
+        "explanation": "Áp dụng bảng nguyên hàm cơ bản: $\\displaystyle\\int (3x^2 - \\cos x)\\,dx = x^3 - \\sin x + C$. Chọn <b>D</b>."
+      }
+    ],
+    "part2": [
+      {
+        "id": "e26l2-p2-1",
+        "question": "Cho hàm số $y = f(x) = x^3 - 6x^2 + 9x + 2$.",
+        "items": [
+          {
+            "label": "a",
+            "text": "Đạo hàm của hàm số đã cho là $f'(x) = 3x^2 - 12x + 9$.",
+            "answer": true,
+            "explanation": "<b>ĐÚNG:</b> $f'(x) = 3x^2 - 12x + 9$."
+          },
+          {
+            "label": "b",
+            "text": "Phương trình $f'(x) = 0$ có tập nghiệm là $S = \\{1; 3\\}$.",
+            "answer": true,
+            "explanation": "<b>ĐÚNG:</b> $f'(x) = 0 \\Leftrightarrow 3(x^2 - 4x + 3) = 0 \\Leftrightarrow x = 1$ hoặc $x = 3$. Tập nghiệm $S = \\{1; 3\\}$."
+          },
+          {
+            "label": "c",
+            "text": "Hàm số đã cho đạt giá trị lớn nhất trên đoạn $[2; 4]$ tại $x = 2$.",
+            "answer": false,
+            "explanation": "<b>SAI:</b> Trên $[2; 4]$ có $x = 3$ làm $f'(x) = 0$. Ta có $f(2) = 4;\\ f(3) = 2;\\ f(4) = 6$. Vậy $\\displaystyle\\max_{[2; 4]} f(x) = 6$ đạt tại $x = 4$, không phải $x = 2$."
+          },
+          {
+            "label": "d",
+            "text": "Gọi $x_1, x_2$ là hai điểm cực trị của hàm số $y = f(x)$. Khi đó, phương trình đường thẳng đi qua hai điểm $M_1(x_1; f(x_1))$ và $M_2(x_2; f(x_2))$ là $y = -2x + 1$.",
+            "answer": false,
+            "explanation": "<b>SAI:</b> Hai điểm cực trị là $M_1(1; 6)$ và $M_2(3; 2)$. Đường thẳng $M_1M_2$ có hệ số góc $k = \\dfrac{2 - 6}{3 - 1} = -2$, phương trình là $y - 6 = -2(x - 1) \\Leftrightarrow y = -2x + 8$."
+          }
+        ]
+      },
+      {
+        "id": "e26l2-p2-2",
+        "question": "Người ta dùng một thiết bị bơm nước vào một bể không có nước. Tính từ lúc thiết bị bắt đầu hoạt động, tại thời điểm $t$ giờ ($0 \\leqslant t \\leqslant 8$), tốc độ bơm nước vào bể là $f(t)\\ \\text{(m}^3\\text{/giờ)}$. Biết đồ thị $y = f(t)$ là một phần đường parabol đi qua gốc tọa độ $O$ và hai điểm $A(2; 3), B(6; 3)$ (xem hình dưới).",
+        "visualHtml": "<div class=\"my-3 flex justify-center\">\n  <svg viewBox=\"0 0 320 170\" class=\"w-72 h-auto text-slate-800\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\">\n    <!-- Axes -->\n    <line x1=\"35\" y1=\"140\" x2=\"295\" y2=\"140\" stroke=\"#334155\"/>\n    <line x1=\"55\" y1=\"155\" x2=\"55\" y2=\"16\" stroke=\"#334155\"/>\n    <!-- Parabola y = 2t - t^2/4 (scaled: t in [0,8] -> x = 55 + 26*t; y in [0,4] -> py = 140 - 25*y) -->\n    <!-- O(55,140), A(107,65), Vertex(159,40), B(211,65), End(263,140) -->\n    <path d=\"M 55,140 Q 159,-60 263,140\" stroke=\"#4f46e5\" stroke-width=\"2.2\"/>\n    <!-- Dashed guides for A(2,3) and B(6,3) -->\n    <line x1=\"55\" y1=\"65\" x2=\"211\" y2=\"65\" stroke=\"#64748b\" stroke-dasharray=\"4 3\"/>\n    <line x1=\"107\" y1=\"65\" x2=\"107\" y2=\"140\" stroke=\"#64748b\" stroke-dasharray=\"4 3\"/>\n    <line x1=\"211\" y1=\"65\" x2=\"211\" y2=\"140\" stroke=\"#64748b\" stroke-dasharray=\"4 3\"/>\n    <circle cx=\"107\" cy=\"65\" r=\"3\" fill=\"#4f46e5\"/>\n    <circle cx=\"211\" cy=\"65\" r=\"3\" fill=\"#4f46e5\"/>\n    <g fill=\"#0f172a\" stroke=\"none\" font-size=\"12\" font-family=\"Inter, sans-serif\">\n      <text x=\"62\" y=\"24\" font-style=\"italic\">y (m³/giờ)</text>\n      <text x=\"266\" y=\"156\" font-style=\"italic\">t (giờ)</text>\n      <text x=\"41\" y=\"154\" font-style=\"italic\">O</text>\n      <text x=\"40\" y=\"69\">3</text>\n      <text x=\"103\" y=\"156\">2</text>\n      <text x=\"207\" y=\"156\">6</text>\n      <text x=\"95\" y=\"56\" font-style=\"italic\" font-weight=\"bold\">A</text>\n      <text x=\"215\" y=\"56\" font-style=\"italic\" font-weight=\"bold\">B</text>\n      <text x=\"220\" y=\"88\" fill=\"#4f46e5\" font-style=\"italic\" font-weight=\"600\">y = f(t)</text>\n    </g>\n  </svg>\n</div>",
+        "items": [
+          {
+            "label": "a",
+            "text": "Với $0 \\leqslant t \\leqslant 8$ thì $f(t) = 3t - \\dfrac{t^2}{6}\\ \\text{(m}^3\\text{/giờ)}$.",
+            "answer": false,
+            "explanation": "<b>SAI:</b> Đặt $f(t) = at^2 + bt + c$. Qua $O(0; 0) \\Rightarrow c = 0$; qua $A(2; 3) \\Rightarrow 4a + 2b = 3$; qua $B(6; 3) \\Rightarrow 36a + 6b = 3$. Giải hệ được $a = -\\dfrac{1}{4}, b = 2 \\Rightarrow f(t) = 2t - \\dfrac{t^2}{4}$."
+          },
+          {
+            "label": "b",
+            "text": "Tại thời điểm $t$ giờ ($0 \\leqslant t \\leqslant 8$) tính từ lúc thiết bị bắt đầu hoạt động, lượng nước trong bể là $V(t) = t^2 - \\dfrac{t^3}{12}\\ \\text{(m}^3\\text{)}$.",
+            "answer": true,
+            "explanation": "<b>ĐÚNG:</b> $V(t) = \\displaystyle\\int_0^t \\left(2u - \\dfrac{u^2}{4}\\right)du = \\left.\\left(u^2 - \\dfrac{u^3}{12}\\right)\\right|_0^t = t^2 - \\dfrac{t^3}{12}\\ \\text{(m}^3\\text{)}$."
+          },
+          {
+            "label": "c",
+            "text": "Tại thời điểm thiết bị có tốc độ bơm nước vào bể là lớn nhất, lượng nước trong bể lớn hơn $10{,}7$ mét khối.",
+            "answer": false,
+            "explanation": "<b>SAI:</b> $f(t) = -\\dfrac{1}{4}(t - 4)^2 + 4$ đạt cực đại tại $t = 4$ giờ. Khi đó $V(4) = 4^2 - \\dfrac{4^3}{12} = \\dfrac{32}{3} \\approx 10{,}67\\ \\text{m}^3 < 10{,}7\\ \\text{m}^3$."
+          },
+          {
+            "label": "d",
+            "text": "Sau $\\dfrac{a}{b}$ giờ tính từ lúc bắt đầu hoạt động ($\\dfrac{a}{b}$ tối giản, $b > 0$), lượng nước trong bể là $13{,}824\\ \\text{m}^3$. Khi đó $a + b = 29$.",
+            "answer": true,
+            "explanation": "<b>ĐÚNG:</b> $t^2 - \\dfrac{t^3}{12} = 13{,}824 \\Leftrightarrow t^3 - 12t^2 + 165{,}888 = 0 \\Leftrightarrow t = 4{,}8 = \\dfrac{24}{5}$ (giờ). Suy ra $a = 24, b = 5 \\Rightarrow a + b = 29$."
+          }
+        ]
+      },
+      {
+        "id": "e26l2-p2-3",
+        "question": "Trong không gian $Oxyz$ ($1$ đơn vị $= 10\\ \\text{m}$), một trạm thu phát sóng đặt tại $I(2; 1; 12)$ có bán kính phủ sóng $130\\ \\text{m}$. Vùng phủ sóng là tập hợp các điểm $P$ sao cho $IP \\leqslant 130\\ \\text{m}$. Mặt đất là mặt phẳng $(Oxy)$.",
+        "items": [
+          {
+            "label": "a",
+            "text": "Vùng phủ sóng của trạm thu phát là một phần của hình cầu giới hạn bởi mặt cầu $(S)$ có phương trình $(x - 2)^2 + (y - 1)^2 + (z - 12)^2 = 169$.",
+            "answer": true,
+            "explanation": "<b>ĐÚNG:</b> Bán kính $R = 130\\ \\text{m} = 13$ đơn vị, tâm $I(2; 1; 12)$ nên mặt cầu $(S): (x - 2)^2 + (y - 1)^2 + (z - 12)^2 = 13^2 = 169$."
+          },
+          {
+            "label": "b",
+            "text": "Một người cầm điện thoại ở $M(3; 1; 0)$ chuyển động thẳng đều trên mặt đất với tốc độ $3{,}6\\ \\text{km/h}$. Tại giây thứ $40$ kể từ lúc xuất phát, người đó đã đi ra ngoài vùng phủ sóng.",
+            "answer": false,
+            "explanation": "<b>SAI:</b> Giao của $(S)$ với $(Oxy)$ là hình tròn tâm $H(2; 1; 0)$ bán kính $r = \\sqrt{13^2 - 12^2} = 5$ đơn vị $= 50\\ \\text{m}$.<br>Ta có $HM = 1$ đơn vị $= 10\\ \\text{m}$; vận tốc $v = 3{,}6\\ \\text{km/h} = 1\\ \\text{m/s}$, sau $40\\ \\text{s}$ đi được $40\\ \\text{m}$. Khoảng cách tối đa đến $H$ là $10 + 40 = 50\\ \\text{m} = r$ nên người này vẫn ở trong vùng phủ sóng."
+          },
+          {
+            "label": "c",
+            "text": "Khoảng cách ngắn nhất để một người cầm điện thoại ở $N(8; 9; 0)$ di chuyển trên mặt đất tới được vùng phủ sóng là $100\\ \\text{m}$.",
+            "answer": false,
+            "explanation": "<b>SAI:</b> $HN = \\sqrt{(8 - 2)^2 + (9 - 1)^2} = 10$ đơn vị $= 100\\ \\text{m}$. Khoảng cách ngắn nhất tới vùng phủ sóng là $d = HN - r = 100 - 50 = 50\\ \\text{m}$."
+          },
+          {
+            "label": "d",
+            "text": "Một người chuyển động thẳng đều trên mặt đất từ $A(6; 9; 0)$ đến $B(-4; b; 0)$ với tốc độ $3{,}6\\ \\text{km/h}$ sao cho khoảng thời gian thuộc vùng phủ sóng đúng bằng $60$ giây. Khi đó $b = \\dfrac{3}{2}$.",
+            "answer": true,
+            "explanation": "<b>ĐÚNG:</b> Vận tốc $0{,}1$ đơn vị/s $\\Rightarrow$ dây cung trong vùng phủ sóng có độ dài $L = 60 \\cdot 0{,}1 = 6$ đơn vị.<br>Khoảng cách $d(H, AB) = \\sqrt{r^2 - (L/2)^2} = \\sqrt{5^2 - 3^2} = 4$.<br>Đường thẳng $AB$ có phương trình $(b - 9)x + 10y - 6b - 36 = 0$. Giải $d(H, AB) = \\dfrac{4|b + 11|}{\\sqrt{(b - 9)^2 + 100}} = 4 \\Leftrightarrow (b + 11)^2 = b^2 - 18b + 181 \\Leftrightarrow 40b = 60 \\Leftrightarrow b = \\dfrac{3}{2}$."
+          }
+        ]
+      },
+      {
+        "id": "e26l2-p2-4",
+        "question": "Một trường đại học trao hai loại học bổng $A$ và $B$ (một sinh viên có thể nhận cả hai). Trong số sinh viên nhận học bổng $A$ có $12\\%$ nhận học bổng $B$; trong số sinh viên không nhận học bổng $A$ có $10\\%$ nhận học bổng $B$. Toàn trường có $10{,}2\\%$ sinh viên nhận học bổng $B$. Chọn ngẫu nhiên một sinh viên.",
+        "items": [
+          {
+            "label": "a",
+            "text": "Xác suất để sinh viên đó không được trao học bổng loại $B$ là $0{,}898$.",
+            "answer": true,
+            "explanation": "<b>ĐÚNG:</b> $P(\\overline{B}) = 1 - P(B) = 1 - 0{,}102 = 0{,}898$."
+          },
+          {
+            "label": "b",
+            "text": "Xác suất để sinh viên đó không được trao học bổng loại $B$, biết sinh viên đó không được trao học bổng loại $A$, là $0{,}88$.",
+            "answer": false,
+            "explanation": "<b>SAI:</b> $P(\\overline{B}|\\overline{A}) = 1 - P(B|\\overline{A}) = 1 - 0{,}10 = 0{,}90$."
+          },
+          {
+            "label": "c",
+            "text": "Xác suất để sinh viên đó không được trao học bổng loại $A$ là $0{,}89$.",
+            "answer": false,
+            "explanation": "<b>SAI:</b> Theo công thức xác suất toàn phần: $0{,}102 = 0{,}12 P(A) + 0{,}10[1 - P(A)] \\Rightarrow 0{,}02 P(A) = 0{,}002 \\Rightarrow P(A) = 0{,}1$. Do đó $P(\\overline{A}) = 1 - 0{,}1 = 0{,}90$."
+          },
+          {
+            "label": "d",
+            "text": "Xác suất để sinh viên đó không được trao học bổng loại $A$, biết sinh viên đó không được trao học bổng loại $B$, lớn hơn $0{,}9$.",
+            "answer": true,
+            "explanation": "<b>ĐÚNG:</b> Theo công thức Bayes: $P(\\overline{A}|\\overline{B}) = \\dfrac{P(\\overline{A})\\cdot P(\\overline{B}|\\overline{A})}{P(\\overline{B})} = \\dfrac{0{,}9 \\cdot 0{,}9}{0{,}898} = \\dfrac{0{,}81}{0{,}898} \\approx 0{,}902 > 0{,}9$."
+          }
+        ]
+      }
+    ],
+    "part3": [
+      {
+        "id": "e26l2-p3-1",
+        "question": "Cho bảng $6 \\times 6$ gồm $36$ ô vuông đơn vị và $8$ quân cờ đôi một khác nhau. Xếp ngẫu nhiên $8$ quân cờ vào $36$ ô sao cho mỗi ô có nhiều nhất một quân cờ. Gọi $P$ là xác suất để cách xếp thỏa mãn đồng thời: mỗi hàng có ít nhất $1$ quân cờ; mỗi cột có ít nhất $1$ quân cờ; và mỗi quân cờ phải cùng hàng với đúng $1$ quân cờ khác hoặc cùng cột với đúng $1$ quân cờ khác. Giá trị của $9^4 P$ bằng bao nhiêu (làm tròn kết quả cuối cùng đến hàng phần trăm)?",
+        "answer": "1.76",
+        "explanation": "Xếp $8$ quân cờ vào $6$ hàng và $6$ cột sao cho mỗi hàng/cột có ít nhất $1$ quân thì phân bố số quân trên các hàng và các cột đều phải có dạng $(2; 2; 1; 1; 1; 1)$.<br>Để mỗi quân cờ cùng hàng với đúng $1$ quân khác hoặc cùng cột với đúng $1$ quân khác:<br>• $4$ quân ở $4$ hàng đơn bắt buộc nằm trên $2$ cột đôi.<br>• $4$ quân ở $2$ hàng đôi bắt buộc nằm trên $4$ cột đơn.<br>Số cách chọn $8$ ô thỏa mãn: $N = C_6^2 \\cdot C_6^2 \\cdot C_4^2 \\cdot C_4^2 = 15 \\cdot 15 \\cdot 6 \\cdot 6 = 8\\,100$.<br>Tổng số cách chọn $8$ ô bất kì: $C_{36}^8 = 30\\,260\\,340$.<br>Xác suất $P = \\dfrac{8\\,100}{30\\,260\\,340} \\Rightarrow 9^4 P = 6\\,561 \\cdot \\dfrac{8\\,100}{30\\,260\\,340} \\approx 1{,}76$."
+      },
+      {
+        "id": "e26l2-p3-2",
+        "question": "Công ty vận tải nhận đơn hàng vận chuyển ít nhất $23$ tấn hàng $A$, ít nhất $59$ tấn hàng $B$ và không quá $139$ tấn hàng $C$ bằng hai loại xe $X$ và $Y$. Xe $X$ chở $12$ tấn $A$, $6$ tấn $B$, $18$ tấn $C$ với chi phí $37$ triệu đồng/xe; xe $Y$ chở $2$ tấn $A$, $20$ tấn $B$, $22$ tấn $C$ với chi phí $45$ triệu đồng/xe. Gọi $T$ (triệu đồng) là chi phí nhỏ nhất để hoàn thành đơn hàng. Giá trị của $10T$ bằng bao nhiêu?",
+        "answer": "2090",
+        "explanation": "Gọi $x, y \\in \\mathbb{N}$ là số xe loại $X$ và loại $Y$. Ta có hệ ràng buộc:<br>$$\\begin{cases} 12x + 2y \\geqslant 23 \\\\ 6x + 20y \\geqslant 59 \\\\ 18x + 22y \\leqslant 139 \\end{cases}$$<br>Chi phí cần tối thiểu hóa: $T(x, y) = 37x + 45y$ (triệu đồng).<br>• Với $x = 2$: hệ cho $20y \\geqslant 47$ và $22y \\leqslant 103 \\Rightarrow y \\in \\{3; 4\\}$. Tại $(2; 3)$: $T = 37(2) + 45(3) = 209$ triệu đồng.<br>• Với $x \\in \\{3; 4; 5\\}$ hoặc $x \\leqslant 1$, kiểm tra các cặp nguyên thỏa mãn đều cho $T > 209$.<br>Vậy $T_{\\min} = 209 \\Rightarrow 10T = 2090$."
+      },
+      {
+        "id": "e26l2-p3-3",
+        "question": "Trên mặt phẳng $Oxy$ ($1$ đơn vị $= 1\\ \\text{cm}$), gọi $(H)$ là hình phẳng được tô đậm giới hạn bởi đường elip $\\dfrac{x^2}{256} + \\dfrac{y^2}{48} = 1$ và đường tròn tâm $O$ bán kính $10$ (xem hình dưới). Thể tích khối tròn xoay tạo thành khi quay $(H)$ quanh trục hoành bằng bao nhiêu xăng-ti-mét khối (làm tròn đến hàng đơn vị)?",
+        "visualHtml": "<div class=\"my-3 flex justify-center\">\n  <svg viewBox=\"0 0 360 155\" class=\"w-80 h-auto text-slate-800\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\">\n    <!-- Shaded region (H) between upper circle (r=10 -> 90px) and upper ellipse (a=16 -> 144px, b=sqrt(48)~6.93 -> 62.4px) -->\n    <!-- Intersections at x = +-8 -> +-72px, y = 6 -> 54px above baseline y=125 => (108,71) and (252,71) -->\n    <path d=\"M 108,71 A 90,90 0 0 1 252,71 A 144,62.4 0 0 0 108,71 Z\" fill=\"#cbd5e1\" stroke=\"none\"/>\n    <!-- Axes -->\n    <line x1=\"20\" y1=\"125\" x2=\"345\" y2=\"125\" stroke=\"#334155\"/>\n    <line x1=\"180\" y1=\"145\" x2=\"180\" y2=\"12\" stroke=\"#334155\"/>\n    <!-- Upper Circle r=90 -->\n    <path d=\"M 90,125 A 90,90 0 0 1 270,125\" stroke=\"#0f172a\" stroke-width=\"1.7\"/>\n    <!-- Upper Ellipse rx=144, ry=62.4 -->\n    <path d=\"M 36,125 A 144,62.4 0 0 1 324,125\" stroke=\"#4f46e5\" stroke-width=\"1.8\"/>\n    <g fill=\"#0f172a\" stroke=\"none\" font-size=\"12\" font-family=\"Inter, sans-serif\">\n      <text x=\"186\" y=\"20\" font-style=\"italic\">y</text>\n      <text x=\"342\" y=\"120\" font-style=\"italic\">x</text>\n      <text x=\"167\" y=\"140\" font-style=\"italic\">O</text>\n      <text x=\"148\" y=\"54\" font-weight=\"bold\">(H)</text>\n    </g>\n  </svg>\n</div>",
+        "answer": "1743",
+        "explanation": "Phương trình nửa trên elip: $y^2 = 48\\left(1 - \\dfrac{x^2}{256}\\right) = 48 - \\dfrac{3}{16}x^2$.<br>Phương trình nửa trên đường tròn: $y^2 = 100 - x^2$.<br>Hoành độ giao điểm: $100 - x^2 = 48 - \\dfrac{3}{16}x^2 \\Leftrightarrow \\dfrac{13}{16}x^2 = 52 \\Leftrightarrow x^2 = 64 \\Leftrightarrow x = \\pm 8$.<br>Thể tích khối tròn xoay khi quay $(H)$ quanh $Ox$:<br>$$V = \\pi \\int_{-8}^8 \\left[(100 - x^2) - \\left(48 - \\dfrac{3}{16}x^2\\right)\\right]dx = 2\\pi \\int_0^8 \\left(52 - \\dfrac{13}{16}x^2\\right)dx$$<br>$$V = 2\\pi \\left.\\left(52x - \\dfrac{13}{48}x^3\\right)\\right|_0^8 = 2\\pi\\left(416 - \\dfrac{416}{3}\\right) = \\dfrac{1664\\pi}{3} \\approx 1742{,}54\\ \\text{cm}^3$$<br>Làm tròn đến hàng đơn vị được $1743$."
+      },
+      {
+        "id": "e26l2-p3-4",
+        "question": "Cho bảng $5 \\times 5$ gồm $25$ ô vuông đơn vị và $4$ màu. Tô mỗi ô bằng một trong bốn màu sao cho hai ô bất kì có chung đỉnh hoặc chung cạnh thì khác màu. Gọi $S$ là số cách tô màu bảng phân biệt thỏa mãn điều kiện trên. Giá trị của $9S$ bằng bao nhiêu?",
+        "answer": "3240",
+        "explanation": "Mỗi khối $2 \\times 2$ gồm $4$ ô đôi một chung cạnh hoặc chung đỉnh nên bắt buộc tô đủ $4$ màu đôi một khác nhau. Từ đó suy ra có $2$ dạng cấu trúc tô màu thỏa mãn cho bảng $5 \\times 5$:<br>• Dạng 1 (Theo cột): Các cột lẻ dùng tập $A$ ($2$ màu), các cột chẵn dùng tập $B$ ($2$ màu còn lại). Có $C_4^2 = 6$ cách chọn tập $A$, mỗi cột trong $5$ cột có $2$ cách tô xen kẽ $\\Rightarrow 6 \\cdot 2^5 = 192$ cách.<br>• Dạng 2 (Theo hàng): Tương tự có $6 \\cdot 2^5 = 192$ cách.<br>• Số cách trùng giữa $2$ dạng (màu xác định hoàn toàn theo tính chẵn lẻ của hàng và cột): $4! = 24$ cách.<br>Vậy $S = 192 + 192 - 24 = 360 \\Rightarrow 9S = 9 \\cdot 360 = 3240$."
+      },
+      {
+        "id": "e26l2-p3-5",
+        "question": "Một doanh nghiệp dự kiến sản xuất không quá $2\\,000$ sản phẩm. Doanh thu khi sản xuất $x$ sản phẩm ($x \\in \\mathbb{N};\\ 0 \\leqslant x \\leqslant 2000$) là $R(x) = 16x - 0{,}005x^2$ (triệu đồng), thuế phải nộp bằng $5\\%$ doanh thu và chi phí sản xuất mỗi sản phẩm là $4$ triệu đồng. Doanh nghiệp phải sản xuất bao nhiêu sản phẩm để thu được lợi nhuận lớn nhất?",
+        "answer": "1179",
+        "explanation": "Doanh thu sau thuế: $R_{\\text{sau thuế}}(x) = 0{,}95\\cdot R(x) = 15{,}2x - 0{,}00475x^2$.<br>Hàm lợi nhuận: $L(x) = R_{\\text{sau thuế}}(x) - 4x = -0{,}00475x^2 + 11{,}2x$.<br>Hàm bậc hai đạt cực đại tại đỉnh $x_0 = \\dfrac{11{,}2}{2\\cdot 0{,}00475} = \\dfrac{22\\,400}{19} \\approx 1178{,}95$.<br>Vì $x \\in \\mathbb{N}$ và $|1179 - x_0| = \\dfrac{1}{19} < |1178 - x_0| = \\dfrac{18}{19}$ nên sản xuất $1179$ sản phẩm cho lợi nhuận lớn nhất."
+      },
+      {
+        "id": "e26l2-p3-6",
+        "question": "Cho tứ diện $ABCD$ có $AB = CD = 20\\sqrt{5}$, $AC = BD = 50$, $AD = BC = 10\\sqrt{13}$. Thể tích của khối tứ diện đã cho bằng bao nhiêu?",
+        "answer": "8000",
+        "explanation": "Tứ diện $ABCD$ có các cặp cạnh đối bằng nhau đôi một nên là tứ diện gần đều: $a^2 = 2000;\\ b^2 = 2500;\\ c^2 = 1300$.<br>Dựng hình hộp chữ nhật ngoại tiếp tứ diện có ba kích thước $x, y, z$ thỏa mãn:<br>$$\\begin{cases} x^2 + y^2 = 2000 \\\\ y^2 + z^2 = 2500 \\\\ z^2 + x^2 = 1300 \\end{cases} \\Rightarrow x^2 + y^2 + z^2 = \\dfrac{2000 + 2500 + 1300}{2} = 2900$$<br>Suy ra $x = \\sqrt{2900 - 2500} = 20;\\ y = \\sqrt{2900 - 1300} = 40;\\ z = \\sqrt{2900 - 2000} = 30$.<br>Thể tích khối tứ diện: $V = \\dfrac{1}{3}xyz = \\dfrac{1}{3}\\cdot 20 \\cdot 40 \\cdot 30 = 8000$."
+      }
+    ]
+  },
+  {
     "id": "exam-2026-0101",
     "title": "Đề chính thức Kỳ thi TN THPT năm 2026 — Môn Toán (Mã đề 0101)",
     "subject": "Toán học",
