@@ -25,7 +25,8 @@ function safeSave(key, value) {
 }
 
 const state = {
-  activeTab: "exams", // 'topics' | 'exams'
+  activeTab: "topics", // 'topics' | 'exams'
+  selectedGrade: "all", // 'all' | 'Lớp 12' | 'Lớp 11' | 'Lớp 10'
   selectedTopicId: TOPICS_DATA[0].id,
   topicSubTab: "theory", // 'theory' | 'examples' | 'practice'
   topicProgress: safeLoad(STORAGE_KEYS.TOPIC_PROGRESS, {}),
@@ -139,7 +140,11 @@ function getTopicCompletion(topic) {
 }
 
 function renderTopicsView(root) {
-  const currentTopic = TOPICS_DATA.find((t) => t.id === state.selectedTopicId) || TOPICS_DATA[0];
+  const filteredTopics = state.selectedGrade === "all"
+    ? TOPICS_DATA
+    : TOPICS_DATA.filter((t) => t.grade === state.selectedGrade);
+  const currentTopic = filteredTopics.find((t) => t.id === state.selectedTopicId) || filteredTopics[0] || TOPICS_DATA[0];
+  state.selectedTopicId = currentTopic.id;
   const totalPractice = TOPICS_DATA.reduce((acc, t) => acc + t.practice.length, 0);
   const totalDone = Object.keys(state.topicProgress).length;
   const totalCorrect = Object.values(state.topicProgress).filter((r) => r.isCorrect).length;
@@ -175,36 +180,56 @@ function renderTopicsView(root) {
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         <!-- Sidebar Topic List -->
-        <aside class="lg:col-span-4 space-y-2.5">
-          <div class="text-xs font-bold uppercase tracking-wider text-slate-500 px-1">Danh sách chuyên đề</div>
-          ${TOPICS_DATA.map((t) => {
-            const isSelected = t.id === currentTopic.id;
-            const comp = getTopicCompletion(t);
-            return `
-              <button data-topic-id="${t.id}" class="topic-select-btn w-full text-left p-4 rounded-xl border transition ${
-                isSelected
-                  ? "bg-white border-indigo-500 ring-2 ring-indigo-100 shadow-xs"
-                  : "bg-white border-slate-200 hover:border-indigo-300"
-              }">
-                <div class="flex items-center justify-between gap-2 mb-1">
-                  <span class="text-xs font-bold ${isSelected ? "text-indigo-600" : "text-slate-500"}">${escapeHtml(t.code)}</span>
-                  <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full ${
-                    comp.pct === 100 ? "bg-emerald-100 text-emerald-700" : "bg-slate-100 text-slate-600"
-                  }">${comp.done}/${comp.total} bài tập</span>
-                </div>
-                <div class="font-semibold text-sm text-slate-900 leading-snug">${escapeHtml(t.title)}</div>
-                <div class="mt-2.5 w-full bg-slate-100 h-1.5 rounded-full overflow-hidden">
-                  <div class="bg-indigo-600 h-full rounded-full transition-all" style="width: ${comp.pct}%"></div>
-                </div>
-              </button>
-            `;
-          }).join("")}
+        <aside class="lg:col-span-4 space-y-3">
+          <div class="flex flex-wrap items-center gap-1.5 bg-white p-1.5 rounded-xl border border-slate-200">
+            ${["all", "Lớp 12", "Lớp 11", "Lớp 10"].map((g) => {
+              const active = state.selectedGrade === g;
+              const label = g === "all" ? `Tất cả (${TOPICS_DATA.length})` : `${g} (${TOPICS_DATA.filter((x) => x.grade === g).length})`;
+              return `<button data-grade="${g}" class="grade-filter-btn flex-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold transition whitespace-nowrap ${
+                active ? "bg-indigo-600 text-white shadow-xs" : "text-slate-600 hover:bg-slate-100"
+              }">${label}</button>`;
+            }).join("")}
+          </div>
+
+          <div class="space-y-2.5 max-h-[70vh] overflow-y-auto pr-1">
+            ${filteredTopics.map((t) => {
+              const isSelected = t.id === currentTopic.id;
+              const comp = getTopicCompletion(t);
+              const gradeBadge = t.grade === "Lớp 12"
+                ? "bg-indigo-50 text-indigo-700"
+                : t.grade === "Lớp 11"
+                  ? "bg-emerald-50 text-emerald-700"
+                  : "bg-amber-50 text-amber-700";
+              return `
+                <button data-topic-id="${t.id}" class="topic-select-btn w-full text-left p-4 rounded-xl border transition ${
+                  isSelected
+                    ? "bg-white border-indigo-500 ring-2 ring-indigo-100 shadow-xs"
+                    : "bg-white border-slate-200 hover:border-indigo-300"
+                }">
+                  <div class="flex items-center justify-between gap-2 mb-1">
+                    <div class="flex items-center gap-1.5">
+                      <span class="text-[11px] font-bold px-2 py-0.5 rounded-full ${gradeBadge}">${escapeHtml(t.grade)}</span>
+                      <span class="text-xs font-bold ${isSelected ? "text-indigo-600" : "text-slate-500"}">${escapeHtml(t.code)}</span>
+                    </div>
+                    <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full ${
+                      comp.pct === 100 ? "bg-emerald-100 text-emerald-700" : "bg-slate-100 text-slate-600"
+                    }">${comp.done}/${comp.total} bài tập</span>
+                  </div>
+                  <div class="font-semibold text-sm text-slate-900 leading-snug">${escapeHtml(t.title)}</div>
+                  <div class="mt-2.5 w-full bg-slate-100 h-1.5 rounded-full overflow-hidden">
+                    <div class="bg-indigo-600 h-full rounded-full transition-all" style="width: ${comp.pct}%"></div>
+                  </div>
+                </button>
+              `;
+            }).join("")}
+          </div>
         </aside>
 
         <!-- Topic Content Area -->
         <section class="lg:col-span-8 bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
           <div class="p-5 sm:p-6 border-b border-slate-200">
             <div class="flex flex-wrap items-center gap-2 mb-2">
+              <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-slate-900 text-white">${escapeHtml(currentTopic.grade)}</span>
               <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700">${escapeHtml(currentTopic.code)}</span>
               <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-amber-50 text-amber-700">${escapeHtml(currentTopic.level)}</span>
             </div>
@@ -246,6 +271,13 @@ function renderTopicsView(root) {
   `;
 
   // Bind listeners
+  root.querySelectorAll(".grade-filter-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      state.selectedGrade = btn.dataset.grade;
+      render();
+    });
+  });
+
   root.querySelectorAll(".topic-select-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
       state.selectedTopicId = btn.dataset.topicId;

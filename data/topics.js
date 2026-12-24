@@ -959,9 +959,899 @@ const EXTRA_TOPIC_CONTENT = {
   }
 };
 TOPICS_DATA.forEach((topic) => {
+  if (!topic.grade) topic.grade = "Lớp 12";
   const extra = EXTRA_TOPIC_CONTENT[topic.id];
   if (extra) {
     topic.examples.push(...extra.examples);
     topic.practice.push(...extra.practice);
   }
 });
+
+// Bổ sung 7 chuyên đề trọng tâm Lớp 11 và Lớp 10
+const TOPICS_GRADE_10_11 = [
+  {
+"id": "cd-5",
+"grade": "Lớp 11",
+"code": "Chuyên đề 5",
+"title": "Hàm số lượng giác & Phương trình lượng giác",
+"level": "Lớp 11 • Hay thi",
+"summary": "Nắm vững tập xác định, tập giá trị, tính tuần hoàn của hàm số lượng giác và công thức nghiệm của các phương trình lượng giác cơ bản.",
+"theory": [
+  {
+    "heading": "1. Tính chất cơ bản của hàm số lượng giác",
+    "points": [
+      "$y = \\sin x$ và $y = \\cos x$: tập xác định $\\mathbb{R}$, tập giá trị $[-1; 1]$, tuần hoàn chu kì $2\\pi$.",
+      "$y = \\tan x$: tập xác định $\\mathbb{R} \\setminus \\left\\{\\dfrac{\\pi}{2} + k\\pi \\mid k \\in \\mathbb{Z}\\right\\}$, tuần hoàn chu kì $\\pi$.",
+      "$y = \\cot x$: tập xác định $\\mathbb{R} \\setminus \\{k\\pi \\mid k \\in \\mathbb{Z}\\}$, tuần hoàn chu kì $\\pi$."
+    ]
+  },
+  {
+    "heading": "2. Công thức nghiệm phương trình lượng giác cơ bản",
+    "points": [
+      "$\\sin x = \\sin\\alpha \\Leftrightarrow x = \\alpha + k2\\pi$ hoặc $x = \\pi - \\alpha + k2\\pi \\ (k \\in \\mathbb{Z})$.",
+      "$\\cos x = \\cos\\alpha \\Leftrightarrow x = \\pm\\alpha + k2\\pi \\ (k \\in \\mathbb{Z})$.",
+      "$\\tan x = \\tan\\alpha \\Leftrightarrow x = \\alpha + k\\pi \\ (k \\in \\mathbb{Z})$; $\\quad \\cot x = \\cot\\alpha \\Leftrightarrow x = \\alpha + k\\pi \\ (k \\in \\mathbb{Z})$."
+    ]
+  },
+  {
+    "heading": "3. Các trường hợp đặc biệt cần nhớ nhanh",
+    "points": [
+      "$\\sin x = 0 \\Leftrightarrow x = k\\pi$; $\\quad \\sin x = 1 \\Leftrightarrow x = \\dfrac{\\pi}{2} + k2\\pi$; $\\quad \\sin x = -1 \\Leftrightarrow x = -\\dfrac{\\pi}{2} + k2\\pi$.",
+      "$\\cos x = 0 \\Leftrightarrow x = \\dfrac{\\pi}{2} + k\\pi$; $\\quad \\cos x = 1 \\Leftrightarrow x = k2\\pi$; $\\quad \\cos x = -1 \\Leftrightarrow x = \\pi + k2\\pi$."
+    ]
+  }
+],
+"examples": [
+  {
+    "title": "Ví dụ 1: Giải phương trình sin cơ bản",
+    "problem": "Giải phương trình $\\sin x = \\dfrac{1}{2}$.",
+    "solution": "$\\sin x = \\dfrac{1}{2} = \\sin\\dfrac{\\pi}{6} \\Leftrightarrow \\left[\\begin{array}{l} x = \\dfrac{\\pi}{6} + k2\\pi \\\\ x = \\dfrac{5\\pi}{6} + k2\\pi \\end{array}\\right. \\ (k \\in \\mathbb{Z})$."
+  },
+  {
+    "title": "Ví dụ 2: Giải phương trình cos đặc biệt",
+    "problem": "Giải phương trình $\\cos 2x = 0$.",
+    "solution": "$\\cos 2x = 0 \\Leftrightarrow 2x = \\dfrac{\\pi}{2} + k\\pi \\Leftrightarrow x = \\dfrac{\\pi}{4} + k\\dfrac{\\pi}{2} \\ (k \\in \\mathbb{Z})$."
+  },
+  {
+    "title": "Ví dụ 3: Tìm GTLN, GTNN của hàm lượng giác",
+    "problem": "Tìm giá trị lớn nhất và giá trị nhỏ nhất của hàm số $y = 3\\sin x - 2$.",
+    "solution": "Vì $-1 \\leqslant \\sin x \\leqslant 1 \\Rightarrow -3 \\leqslant 3\\sin x \\leqslant 3 \\Rightarrow -5 \\leqslant 3\\sin x - 2 \\leqslant 1$.<br>Vậy $\\max y = 1$ và $\\min y = -5$."
+  },
+  {
+    "title": "Ví dụ 4: Đếm số nghiệm trên một đoạn",
+    "problem": "Tìm số nghiệm của phương trình $\\cos x = \\dfrac{1}{2}$ trên đoạn $[0; 2\\pi]$.",
+    "solution": "$\\cos x = \\dfrac{1}{2} \\Leftrightarrow x = \\pm\\dfrac{\\pi}{3} + k2\\pi$. Trên $[0; 2\\pi]$ có $2$ nghiệm là $x = \\dfrac{\\pi}{3}$ và $x = \\dfrac{5\\pi}{3}$."
+  },
+  {
+    "title": "Ví dụ 5: Tìm tập xác định của hàm tan",
+    "problem": "Tìm tập xác định của hàm số $y = \\tan\\left(x - \\dfrac{\\pi}{4}\\right)$.",
+    "solution": "Điều kiện: $x - \\dfrac{\\pi}{4} \\neq \\dfrac{\\pi}{2} + k\\pi \\Leftrightarrow x \\neq \\dfrac{3\\pi}{4} + k\\pi \\ (k \\in \\mathbb{Z})$.<br>Vậy $D = \\mathbb{R} \\setminus \\left\\{\\dfrac{3\\pi}{4} + k\\pi \\mid k \\in \\mathbb{Z}\\right\\}$."
+  }
+],
+"practice": [
+  {
+    "id": "cd5-p1",
+    "type": "mcq",
+    "question": "Nghiệm của phương trình $\\cos x = 1$ là:",
+    "options": [
+      "$x = k2\\pi$",
+      "$x = k\\pi$",
+      "$x = \\dfrac{\\pi}{2} + k2\\pi$",
+      "$x = \\pi + k2\\pi$"
+    ],
+    "answer": 0,
+    "explanation": "$\\cos x = 1 \\Leftrightarrow x = k2\\pi \\ (k \\in \\mathbb{Z})$."
+  },
+  {
+    "id": "cd5-p2",
+    "type": "mcq",
+    "question": "Tập nghiệm của phương trình $\\tan x = 1$ là:",
+    "options": [
+      "$\\left\\{\\dfrac{\\pi}{4} + k\\pi \\mid k \\in \\mathbb{Z}\\right\\}$",
+      "$\\left\\{\\dfrac{\\pi}{4} + k2\\pi \\mid k \\in \\mathbb{Z}\\right\\}$",
+      "$\\left\\{\\dfrac{\\pi}{2} + k\\pi \\mid k \\in \\mathbb{Z}\\right\\}$",
+      "$\\left\\{-\\dfrac{\\pi}{4} + k\\pi \\mid k \\in \\mathbb{Z}\\right\\}$"
+    ],
+    "answer": 0,
+    "explanation": "$\\tan x = 1 = \\tan\\dfrac{\\pi}{4} \\Leftrightarrow x = \\dfrac{\\pi}{4} + k\\pi \\ (k \\in \\mathbb{Z})$."
+  },
+  {
+    "id": "cd5-p3",
+    "type": "mcq",
+    "question": "Giá trị lớn nhất của hàm số $y = 4\\cos 2x + 3$ bằng:",
+    "options": [
+      "$7$",
+      "$4$",
+      "$3$",
+      "$1$"
+    ],
+    "answer": 0,
+    "explanation": "Vì $\\cos 2x \\leqslant 1$ nên $y = 4\\cos 2x + 3 \\leqslant 4\\cdot 1 + 3 = 7$."
+  },
+  {
+    "id": "cd5-p4",
+    "type": "mcq",
+    "question": "Phương trình $\\sin x = m$ có nghiệm khi và chỉ khi:",
+    "options": [
+      "$-1 \\leqslant m \\leqslant 1$",
+      "$m > 0$",
+      "$-1 < m < 1$",
+      "$m \\in \\mathbb{R}$"
+    ],
+    "answer": 0,
+    "explanation": "Tập giá trị của hàm số $y = \\sin x$ là $[-1; 1]$, nên phương trình có nghiệm khi $-1 \\leqslant m \\leqslant 1$."
+  },
+  {
+    "id": "cd5-p5",
+    "type": "short",
+    "question": "Tìm số nghiệm của phương trình $\\sin x = 0$ trên đoạn $[0; 3\\pi]$.",
+    "answer": "4",
+    "explanation": "$\\sin x = 0 \\Leftrightarrow x = k\\pi$. Với $x \\in [0; 3\\pi] \\Rightarrow k \\in \\{0; 1; 2; 3\\}$, có $4$ nghiệm."
+  },
+  {
+    "id": "cd5-p6",
+    "type": "short",
+    "question": "Tìm giá trị nhỏ nhất của hàm số $y = 5 - 2\\sin x$.",
+    "answer": "3",
+    "explanation": "Vì $\\sin x \\leqslant 1 \\Rightarrow -2\\sin x \\geqslant -2 \\Rightarrow y = 5 - 2\\sin x \\geqslant 3$. Vậy GTNN là $3$."
+  }
+]
+  },
+  {
+"id": "cd-6",
+"grade": "Lớp 11",
+"code": "Chuyên đề 6",
+"title": "Dãy số, Cấp số cộng và Cấp số nhân",
+"level": "Lớp 11 • Chắc chắn thi",
+"summary": "Công thức số hạng tổng quát, tính chất ba số hạng liên tiếp và công thức tính tổng $n$ số hạng đầu của cấp số cộng, cấp số nhân.",
+"theory": [
+  {
+    "heading": "1. Cấp số cộng (công sai $d$)",
+    "points": [
+      "Định nghĩa: $u_{n+1} = u_n + d$ với mọi $n \\geqslant 1$.",
+      "Số hạng tổng quát: $u_n = u_1 + (n - 1)d$.",
+      "Tổng $n$ số hạng đầu: $S_n = \\dfrac{n(u_1 + u_n)}{2} = \\dfrac{n[2u_1 + (n - 1)d]}{2}$."
+    ]
+  },
+  {
+    "heading": "2. Cấp số nhân (công bội $q$)",
+    "points": [
+      "Định nghĩa: $u_{n+1} = u_n \\cdot q$ với mọi $n \\geqslant 1$.",
+      "Số hạng tổng quát: $u_n = u_1 \\cdot q^{n - 1}$.",
+      "Tổng $n$ số hạng đầu (với $q \\neq 1$): $S_n = u_1 \\cdot \\dfrac{1 - q^n}{1 - q}$."
+    ]
+  },
+  {
+    "heading": "3. Tính chất ba số hạng liên tiếp",
+    "points": [
+      "Ba số $a, b, c$ lập thành cấp số cộng $\\Leftrightarrow a + c = 2b$.",
+      "Ba số $a, b, c$ lập thành cấp số nhân $\\Leftrightarrow a\\cdot c = b^2$."
+    ]
+  }
+],
+"examples": [
+  {
+    "title": "Ví dụ 1: Tìm số hạng của cấp số cộng",
+    "problem": "Cho cấp số cộng $(u_n)$ có $u_1 = 2$ và $d = 3$. Tính $u_{10}$.",
+    "solution": "$u_{10} = u_1 + 9d = 2 + 9\\cdot 3 = 29$."
+  },
+  {
+    "title": "Ví dụ 2: Tính tổng n số hạng đầu của cấp số cộng",
+    "problem": "Cho cấp số cộng $(u_n)$ có $u_1 = 1, d = 2$. Tính tổng $10$ số hạng đầu $S_{10}$.",
+    "solution": "$S_{10} = \\dfrac{10[2\\cdot 1 + 9\\cdot 2]}{2} = 5\\cdot 20 = 100$."
+  },
+  {
+    "title": "Ví dụ 3: Tìm công bội của cấp số nhân",
+    "problem": "Cho cấp số nhân $(u_n)$ có $u_1 = 3$ và $u_4 = 24$. Tìm công bội $q$.",
+    "solution": "Ta có $u_4 = u_1\\cdot q^3 \\Leftrightarrow 24 = 3q^3 \\Leftrightarrow q^3 = 8 \\Leftrightarrow q = 2$."
+  },
+  {
+    "title": "Ví dụ 4: Tính tổng cấp số nhân",
+    "problem": "Tính tổng $S = 1 + 2 + 4 + 8 + 16 + 32$.",
+    "solution": "Đây là tổng $6$ số hạng đầu của cấp số nhân có $u_1 = 1, q = 2$:<br>$S_6 = 1\\cdot\\dfrac{2^6 - 1}{2 - 1} = 63$."
+  },
+  {
+    "title": "Ví dụ 5: Tìm x để 3 số lập thành cấp số cộng",
+    "problem": "Tìm $x$ để ba số $2;\\ x;\\ 10$ theo thứ tự lập thành một cấp số cộng.",
+    "solution": "Theo tính chất cấp số cộng: $2x = 2 + 10 = 12 \\Leftrightarrow x = 6$."
+  }
+],
+"practice": [
+  {
+    "id": "cd6-p1",
+    "type": "mcq",
+    "question": "Cho cấp số cộng $(u_n)$ có $u_1 = -2$ và công sai $d = 5$. Giá trị của $u_4$ bằng:",
+    "options": [
+      "$13$",
+      "$18$",
+      "$8$",
+      "$15$"
+    ],
+    "answer": 0,
+    "explanation": "$u_4 = u_1 + 3d = -2 + 3\\cdot 5 = 13$."
+  },
+  {
+    "id": "cd6-p2",
+    "type": "mcq",
+    "question": "Cho cấp số nhân $(u_n)$ có $u_1 = 3$ và $u_2 = -6$. Công bội $q$ của cấp số nhân đó bằng:",
+    "options": [
+      "$-2$",
+      "$2$",
+      "$-9$",
+      "$-\\dfrac{1}{2}$"
+    ],
+    "answer": 0,
+    "explanation": "$q = \\dfrac{u_2}{u_1} = \\dfrac{-6}{3} = -2$."
+  },
+  {
+    "id": "cd6-p3",
+    "type": "mcq",
+    "question": "Cho cấp số nhân $(u_n)$ với $u_1 = 2$ và $q = 2$. Giá trị $u_5$ bằng:",
+    "options": [
+      "$16$",
+      "$32$",
+      "$64$",
+      "$10$"
+    ],
+    "answer": 1,
+    "explanation": "$u_5 = u_1\\cdot q^4 = 2\\cdot 2^4 = 32$."
+  },
+  {
+    "id": "cd6-p4",
+    "type": "mcq",
+    "question": "Ba số $4;\\ x;\\ 9$ (với $x > 0$) theo thứ tự lập thành một cấp số nhân. Giá trị của $x$ bằng:",
+    "options": [
+      "$6$",
+      "$6{,}5$",
+      "$5$",
+      "$36$"
+    ],
+    "answer": 0,
+    "explanation": "Ta có $x^2 = 4\\cdot 9 = 36$. Vì $x > 0$ nên $x = 6$."
+  },
+  {
+    "id": "cd6-p5",
+    "type": "short",
+    "question": "Cho cấp số cộng $(u_n)$ có $u_1 = 4$ và $u_6 = 24$. Tìm công sai $d$.",
+    "answer": "4",
+    "explanation": "$u_6 = u_1 + 5d \\Leftrightarrow 24 = 4 + 5d \\Leftrightarrow 5d = 20 \\Leftrightarrow d = 4$."
+  },
+  {
+    "id": "cd6-p6",
+    "type": "short",
+    "question": "Tính tổng $10$ số hạng đầu tiên của cấp số cộng có $u_1 = 3$ và $d = 2$.",
+    "answer": "120",
+    "explanation": "$S_{10} = \\dfrac{10[2\\cdot 3 + 9\\cdot 2]}{2} = 5\\cdot 24 = 120$."
+  }
+]
+  },
+  {
+"id": "cd-7",
+"grade": "Lớp 11",
+"code": "Chuyên đề 7",
+"title": "Hàm số mũ và Hàm số lôgarit",
+"level": "Lớp 11 • Trọng tâm cao",
+"summary": "Các quy tắc tính lũy thừa, lôgarit, đạo hàm hàm mũ - lôgarit và phương pháp giải phương trình, bất phương trình mũ - lôgarit.",
+"theory": [
+  {
+    "heading": "1. Quy tắc tính Lôgarit ($a > 0, a \\neq 1;\\ b, c > 0$)",
+    "points": [
+      "$\\log_a(bc) = \\log_a b + \\log_a c$; $\\quad \\log_a\\dfrac{b}{c} = \\log_a b - \\log_a c$.",
+      "$\\log_a(b^\\alpha) = \\alpha\\log_a b$; $\\quad \\log_{a^\\beta} b = \\dfrac{1}{\\beta}\\log_a b \\ (\\beta \\neq 0)$.",
+      "Đổi cơ số: $\\log_a b = \\dfrac{\\log_c b}{\\log_c a}$ và $a^{\\log_a b} = b$."
+    ]
+  },
+  {
+    "heading": "2. Đạo hàm hàm số mũ & lôgarit",
+    "points": [
+      "$(e^x)' = e^x$; $\\quad (a^x)' = a^x \\ln a$.",
+      "$(\\ln x)' = \\dfrac{1}{x} \\ (x > 0)$; $\\quad (\\log_a x)' = \\dfrac{1}{x\\ln a} \\ (x > 0)$."
+    ]
+  },
+  {
+    "heading": "3. Phương trình & Bất phương trình mũ - lôgarit cơ bản",
+    "points": [
+      "$a^x = b \\ (b > 0) \\Leftrightarrow x = \\log_a b$; $\\quad \\log_a x = b \\Leftrightarrow x = a^b$.",
+      "Lưu ý chiều bất phương trình: Nếu cơ số $a > 1$ thì giữ nguyên chiều; nếu $0 < a < 1$ thì đổi chiều bất đẳng thức!"
+    ]
+  }
+],
+"examples": [
+  {
+    "title": "Ví dụ 1: Tính giá trị biểu thức lôgarit",
+    "problem": "Tính giá trị biểu thức $P = \\log_2 8 + \\log_3 9$.",
+    "solution": "$P = \\log_2(2^3) + \\log_3(3^2) = 3 + 2 = 5$."
+  },
+  {
+    "title": "Ví dụ 2: Giải phương trình mũ cơ bản",
+    "problem": "Giải phương trình $3^{2x - 1} = 27$.",
+    "solution": "$3^{2x - 1} = 3^3 \\Leftrightarrow 2x - 1 = 3 \\Leftrightarrow x = 2$."
+  },
+  {
+    "title": "Ví dụ 3: Giải phương trình lôgarit cơ bản",
+    "problem": "Giải phương trình $\\log_2(x + 3) = 4$.",
+    "solution": "Điều kiện $x > -3$. Phương trình $\\Leftrightarrow x + 3 = 2^4 = 16 \\Leftrightarrow x = 13$ (thỏa mãn)."
+  },
+  {
+    "title": "Ví dụ 4: Giải bất phương trình lôgarit cơ số nhỏ hơn 1",
+    "problem": "Giải bất phương trình $\\log_{\\frac{1}{2}}(x - 1) > -2$.",
+    "solution": "Điều kiện $x > 1$. Vì cơ số $\\dfrac{1}{2} < 1$ nên đổi chiều:<br>$x - 1 < \\left(\\dfrac{1}{2}\\right)^{-2} = 4 \\Leftrightarrow x < 5$. Kết hợp điều kiện: $1 < x < 5$."
+  },
+  {
+    "title": "Ví dụ 5: Bài toán lãi kép thực tế",
+    "problem": "Gửi $100$ triệu đồng tiết kiệm lãi suất $6\\%$/năm theo thể thức lãi kép. Sau $2$ năm số tiền cả gốc lẫn lãi nhận được là bao nhiêu?",
+    "solution": "Áp dụng công thức $A = P(1 + r)^n = 100(1 + 0{,}06)^2 = 112{,}36$ triệu đồng."
+  }
+],
+"practice": [
+  {
+    "id": "cd7-p1",
+    "type": "mcq",
+    "question": "Với $a > 0$, biểu thức $\\log_2(4a)$ bằng:",
+    "options": [
+      "$2 + \\log_2 a$",
+      "$4 + \\log_2 a$",
+      "$2\\log_2 a$",
+      "$4\\log_2 a$"
+    ],
+    "answer": 0,
+    "explanation": "$\\log_2(4a) = \\log_2 4 + \\log_2 a = 2 + \\log_2 a$."
+  },
+  {
+    "id": "cd7-p2",
+    "type": "mcq",
+    "question": "Nghiệm của phương trình $5^{x - 2} = 25$ là:",
+    "options": [
+      "$x = 4$",
+      "$x = 3$",
+      "$x = 0$",
+      "$x = 5$"
+    ],
+    "answer": 0,
+    "explanation": "$5^{x - 2} = 5^2 \\Leftrightarrow x - 2 = 2 \\Leftrightarrow x = 4$."
+  },
+  {
+    "id": "cd7-p3",
+    "type": "mcq",
+    "question": "Tập xác định của hàm số $y = \\log_3(x - 2)$ là:",
+    "options": [
+      "$(2; +\\infty)$",
+      "$[2; +\\infty)$",
+      "$\\mathbb{R} \\setminus \\{2\\}$",
+      "$(0; +\\infty)$"
+    ],
+    "answer": 0,
+    "explanation": "Điều kiện xác định: $x - 2 > 0 \\Leftrightarrow x > 2$, vậy $D = (2; +\\infty)$."
+  },
+  {
+    "id": "cd7-p4",
+    "type": "mcq",
+    "question": "Đạo hàm của hàm số $y = 3^x$ là:",
+    "options": [
+      "$3^x \\ln 3$",
+      "$x\\cdot 3^{x - 1}$",
+      "$\\dfrac{3^x}{\\ln 3}$",
+      "$3^x$"
+    ],
+    "answer": 0,
+    "explanation": "Áp dụng công thức $(a^x)' = a^x \\ln a$ với $a = 3$, ta được $y' = 3^x \\ln 3$."
+  },
+  {
+    "id": "cd7-p5",
+    "type": "short",
+    "question": "Tìm nghiệm của phương trình $\\log_3(2x + 1) = 2$.",
+    "answer": "4",
+    "explanation": "Điều kiện $x > -\\dfrac{1}{2}$. Phương trình $\\Leftrightarrow 2x + 1 = 3^2 = 9 \\Leftrightarrow 2x = 8 \\Leftrightarrow x = 4$."
+  },
+  {
+    "id": "cd7-p6",
+    "type": "short",
+    "question": "Có bao nhiêu số nguyên $x$ thỏa mãn bất phương trình $2^x \\leqslant 16$ trên đoạn $[0; 10]$?",
+    "answer": "5",
+    "explanation": "$2^x \\leqslant 2^4 \\Leftrightarrow x \\leqslant 4$. Kết hợp $x \\in [0; 10]$ và $x \\in \\mathbb{Z}$ có $x \\in \\{0; 1; 2; 3; 4\\}$ ($5$ giá trị)."
+  }
+]
+  },
+  {
+"id": "cd-8",
+"grade": "Lớp 11",
+"code": "Chuyên đề 8",
+"title": "Quan hệ vuông góc, Góc, Khoảng cách & Thể tích khối đa diện",
+"level": "Lớp 11 • Trọng tâm cao",
+"summary": "Chứng minh đường vuông góc mặt, góc giữa đường và mặt, góc nhị diện, khoảng cách và công thức thể tích khối chóp, khối lăng trụ.",
+"theory": [
+  {
+    "heading": "1. Đường thẳng vuông góc với mặt phẳng",
+    "points": [
+      "Đường thẳng $d \\perp (P)$ nếu $d$ vuông góc với hai đường thẳng cắt nhau nằm trong $(P)$.",
+      "Góc giữa đường thẳng $d$ và mặt phẳng $(P)$ là góc giữa $d$ và hình chiếu vuông góc $d'$ của $d$ lên $(P)$."
+    ]
+  },
+  {
+    "heading": "2. Thể tích khối chóp & khối lăng trụ",
+    "points": [
+      "Thể tích khối chóp: $V = \\dfrac{1}{3} S_{\\text{đáy}} \\cdot h$.",
+      "Thể tích khối lăng trụ: $V = S_{\\text{đáy}} \\cdot h$.",
+      "Thể tích khối hộp chữ nhật kích thước $a, b, c$: $V = a\\cdot b\\cdot c$; khối lập phương cạnh $a$: $V = a^3$."
+    ]
+  },
+  {
+    "heading": "3. Khoảng cách trong không gian",
+    "points": [
+      "Khoảng cách từ điểm $M$ đến mặt phẳng $(P)$ là độ dài đoạn $MH$ với $H$ là hình chiếu vuông góc của $M$ lên $(P)$.",
+      "Với tứ diện vuông $O.ABC$ ($OA, OB, OC$ đôi một vuông góc): $\\dfrac{1}{d^2(O,(ABC))} = \\dfrac{1}{OA^2} + \\dfrac{1}{OB^2} + \\dfrac{1}{OC^2}$."
+    ]
+  }
+],
+"examples": [
+  {
+    "title": "Ví dụ 1: Thể tích khối chóp có cạnh bên vuông góc đáy",
+    "problem": "Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình chữ nhật $AB = 3, AD = 4$, $SA \\perp (ABCD)$ và $SA = 5$. Tính thể tích khối chóp $S.ABCD$.",
+    "solution": "$S_{ABCD} = 3\\cdot 4 = 12$. Thể tích $V = \\dfrac{1}{3}\\cdot 12\\cdot 5 = 20$."
+  },
+  {
+    "title": "Ví dụ 2: Góc giữa đường thẳng và mặt phẳng",
+    "problem": "Cho hình chóp $S.ABC$ có $SA \\perp (ABC)$, $SA = a$ và $AB = a$. Tính góc giữa $SB$ và mặt phẳng $(ABC)$.",
+    "solution": "Hình chiếu của $SB$ lên $(ABC)$ là $AB$. Trong $\\triangle SAB$ vuông tại $A$ có $\\tan\\widehat{SBA} = \\dfrac{SA}{AB} = 1 \\Rightarrow \\widehat{SBA} = 45^\\circ$."
+  },
+  {
+    "title": "Ví dụ 3: Thể tích khối lăng trụ đứng",
+    "problem": "Cho lăng trụ đứng $ABC.A'B'C'$ có đáy là tam giác đều cạnh $2$, cạnh bên $AA' = 3$. Tính thể tích khối lăng trụ.",
+    "solution": "$S_{ABC} = \\dfrac{2^2\\sqrt{3}}{4} = \\sqrt{3}$. Thể tích $V = S_{ABC}\\cdot AA' = 3\\sqrt{3}$."
+  },
+  {
+    "title": "Ví dụ 4: Khoảng cách từ chân đường cao đến mặt bên",
+    "problem": "Cho tứ diện $O.ABC$ có $OA, OB, OC$ đôi một vuông góc và $OA = 1, OB = 2, OC = 2$. Tính khoảng cách $d$ từ $O$ đến $(ABC)$.",
+    "solution": "$\\dfrac{1}{d^2} = \\dfrac{1}{1^2} + \\dfrac{1}{2^2} + \\dfrac{1}{2^2} = \\dfrac{3}{2} \\Rightarrow d = \\sqrt{\\dfrac{2}{3}} = \\dfrac{\\sqrt{6}}{3}$."
+  },
+  {
+    "title": "Ví dụ 5: Thể tích khối hộp chữ nhật",
+    "problem": "Tính thể tích khối hộp chữ nhật có ba kích thước $3, 4, 5$.",
+    "solution": "$V = 3\\cdot 4\\cdot 5 = 60$."
+  }
+],
+"practice": [
+  {
+    "id": "cd8-p1",
+    "type": "mcq",
+    "question": "Thể tích của khối chóp có diện tích đáy $B = 12$ và chiều cao $h = 5$ là:",
+    "options": [
+      "$20$",
+      "$60$",
+      "$30$",
+      "$17$"
+    ],
+    "answer": 0,
+    "explanation": "$V = \\dfrac{1}{3}Bh = \\dfrac{1}{3}\\cdot 12\\cdot 5 = 20$."
+  },
+  {
+    "id": "cd8-p2",
+    "type": "mcq",
+    "question": "Thể tích của khối lăng trụ có diện tích đáy $B = 9$ và chiều cao $h = 4$ là:",
+    "options": [
+      "$12$",
+      "$36$",
+      "$18$",
+      "$13$"
+    ],
+    "answer": 1,
+    "explanation": "$V = Bh = 9\\cdot 4 = 36$."
+  },
+  {
+    "id": "cd8-p3",
+    "type": "mcq",
+    "question": "Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình vuông và $SA \\perp (ABCD)$. Đường thẳng $CD$ vuông góc với mặt phẳng nào?",
+    "options": [
+      "$(SAD)$",
+      "$(SAB)$",
+      "$(SBC)$",
+      "$(SBD)$"
+    ],
+    "answer": 0,
+    "explanation": "Ta có $CD \\perp AD$ (hình vuông) và $CD \\perp SA$ (do $SA \\perp (ABCD)$), suy ra $CD \\perp (SAD)$."
+  },
+  {
+    "id": "cd8-p4",
+    "type": "mcq",
+    "question": "Thể tích khối lập phương cạnh $a = 3$ bằng:",
+    "options": [
+      "$9$",
+      "$27$",
+      "$18$",
+      "$54$"
+    ],
+    "answer": 1,
+    "explanation": "$V = a^3 = 3^3 = 27$."
+  },
+  {
+    "id": "cd8-p5",
+    "type": "short",
+    "question": "Cho hình chóp $S.ABC$ có $SA \\perp (ABC)$, $SA = 6$, tam giác $ABC$ vuông tại $B$ với $AB = 3, BC = 4$. Tính thể tích khối chóp $S.ABC$.",
+    "answer": "12",
+    "explanation": "$S_{ABC} = \\dfrac{1}{2}\\cdot 3\\cdot 4 = 6 \\Rightarrow V = \\dfrac{1}{3}\\cdot 6\\cdot 6 = 12$."
+  },
+  {
+    "id": "cd8-p6",
+    "type": "short",
+    "question": "Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình vuông cạnh $2$, $SA \\perp (ABCD)$ và $SA = 2\\sqrt{3}$. Góc giữa đường thẳng $SB$ và mặt phẳng $(ABCD)$ bằng bao nhiêu độ?",
+    "answer": "60",
+    "explanation": "$\\tan\\widehat{SBA} = \\dfrac{SA}{AB} = \\dfrac{2\\sqrt{3}}{2} = \\sqrt{3} \\Rightarrow \\widehat{SBA} = 60^\\circ$."
+  }
+]
+  },
+  {
+"id": "cd-9",
+"grade": "Lớp 10",
+"code": "Chuyên đề 9",
+"title": "Bất phương trình & Hệ bất phương trình bậc nhất hai ẩn",
+"level": "Lớp 10 • Hay thi ứng dụng",
+"summary": "Xác định miền nghiệm của hệ bất phương trình bậc nhất hai ẩn và giải bài toán tối ưu hóa (quy hoạch tuyến tính) cực kì phổ biến trong đề thi TN THPT mới.",
+"theory": [
+  {
+    "heading": "1. Bất phương trình bậc nhất hai ẩn",
+    "points": [
+      "Có dạng $ax + by \\leqslant c$ (hoặc $<, \\geqslant, >$) với $a, b$ không đồng thời bằng $0$.",
+      "Cặp số $(x_0; y_0)$ là nghiệm nếu thay vào bất phương trình được mệnh đề đúng."
+    ]
+  },
+  {
+    "heading": "2. Bài toán tối ưu trên miền đa giác lồi",
+    "points": [
+      "Biểu thức mục tiêu $F(x, y) = ax + by$ đạt giá trị lớn nhất hoặc nhỏ nhất trên một miền đa giác lồi tại một trong các đỉnh của đa giác đó.",
+      "Cách giải: Lập hệ bất phương trình ràng buộc $\\rightarrow$ tìm tọa độ các đỉnh của miền nghiệm $\\rightarrow$ tính $F(x, y)$ tại các đỉnh và so sánh."
+    ]
+  }
+],
+"examples": [
+  {
+    "title": "Ví dụ 1: Kiểm tra nghiệm của hệ bất phương trình",
+    "problem": "Cặp số $(2; 1)$ có là nghiệm của hệ $\\begin{cases} x + y \\leqslant 4 \\\\ 2x - y > 1 \\end{cases}$ không?",
+    "solution": "Thay $x = 2, y = 1$: $2 + 1 = 3 \\leqslant 4$ (đúng) và $2(2) - 1 = 3 > 1$ (đúng). Vậy $(2; 1)$ là một nghiệm."
+  },
+  {
+    "title": "Ví dụ 2: Tìm GTLN của biểu thức trên miền tam giác",
+    "problem": "Tìm GTLN của $F(x, y) = 2x + 3y$ trên miền nghiệm của hệ $\\begin{cases} x \\geqslant 0 \\\\ y \\geqslant 0 \\\\ x + y \\leqslant 4 \\end{cases}$.",
+    "solution": "Miền nghiệm là tam giác có $3$ đỉnh $O(0; 0), A(4; 0), B(0; 4)$.<br>Tính $F(0; 0) = 0;\\ F(4; 0) = 8;\\ F(0; 4) = 12$. Vậy $\\max F = 12$ tại $(0; 4)$."
+  },
+  {
+    "title": "Ví dụ 3: Tìm GTNN của biểu thức chi phí",
+    "problem": "Tìm GTNN của $T = 5x + 4y$ với $x, y \\geqslant 0$ thỏa mãn $x + y \\geqslant 6$.",
+    "solution": "Biểu diễn $T = 4(x + y) + x \\geqslant 4\\cdot 6 + 0 = 24$. Dấu \"=\" xảy ra tại $x = 0, y = 6$. Vậy $\\min T = 24$."
+  },
+  {
+    "title": "Ví dụ 4: Lập hệ bất phương trình bài toán sản xuất",
+    "problem": "Một xưởng sản xuất $x$ bàn và $y$ ghế. Mỗi bàn cần $2\\ \\text{kg}$ gỗ, mỗi ghế cần $1\\ \\text{kg}$ gỗ; tổng lượng gỗ không quá $100\\ \\text{kg}$. Viết ràng buộc về gỗ.",
+    "solution": "Ràng buộc: $2x + y \\leqslant 100$ (với $x, y \\geqslant 0$)."
+  },
+  {
+    "title": "Ví dụ 5: Tìm giao điểm hai đường biên",
+    "problem": "Tìm tọa độ giao điểm của hai đường thẳng biên $x + y = 5$ và $2x + y = 8$.",
+    "solution": "Trừ vế theo vế: $x = 3 \\Rightarrow y = 2$. Giao điểm là $(3; 2)$."
+  }
+],
+"practice": [
+  {
+    "id": "cd9-p1",
+    "type": "mcq",
+    "question": "Cặp số nào sau đây là nghiệm của bất phương trình $2x - y > 3$?",
+    "options": [
+      "$(3; 1)$",
+      "$(1; 1)$",
+      "$(0; 0)$",
+      "$(2; 2)$"
+    ],
+    "answer": 0,
+    "explanation": "Thay $(3; 1)$: $2(3) - 1 = 5 > 3$ (thỏa mãn)."
+  },
+  {
+    "id": "cd9-p2",
+    "type": "mcq",
+    "question": "Điểm nào sau đây KHÔNG thuộc miền nghiệm của hệ $\\begin{cases} x + y \\leqslant 5 \\\\ x \\geqslant 0, y \\geqslant 0 \\end{cases}$?",
+    "options": [
+      "$(1; 2)$",
+      "$(0; 5)$",
+      "$(3; 3)$",
+      "$(2; 2)$"
+    ],
+    "answer": 2,
+    "explanation": "Thay $(3; 3)$: $3 + 3 = 6 > 5$, không thỏa mãn bất phương trình thứ nhất."
+  },
+  {
+    "id": "cd9-p3",
+    "type": "mcq",
+    "question": "Miền nghiệm của bất phương trình $x + 2y \\leqslant 4$ chứa điểm nào sau đây?",
+    "options": [
+      "$(0; 0)$",
+      "$(3; 2)$",
+      "$(5; 0)$",
+      "$(1; 3)$"
+    ],
+    "answer": 0,
+    "explanation": "Thay $(0; 0)$: $0 + 2(0) = 0 \\leqslant 4$ (đúng)."
+  },
+  {
+    "id": "cd9-p4",
+    "type": "mcq",
+    "question": "Giá trị lớn nhất của biểu thức $F(x, y) = 3x + 2y$ trên miền nghiệm hệ $\\begin{cases} x \\geqslant 0, y \\geqslant 0 \\\\ x + y \\leqslant 3 \\end{cases}$ là:",
+    "options": [
+      "$6$",
+      "$9$",
+      "$5$",
+      "$12$"
+    ],
+    "answer": 1,
+    "explanation": "Các đỉnh là $(0; 0), (3; 0), (0; 3)$. Ta có $F(0; 0) = 0;\\ F(3; 0) = 9;\\ F(0; 3) = 6 \\Rightarrow \\max F = 9$."
+  },
+  {
+    "id": "cd9-p5",
+    "type": "short",
+    "question": "Tìm giá trị nhỏ nhất của $F(x, y) = 4x + 5y$ với $x, y \\in \\mathbb{N}$ thỏa mãn $x + y \\geqslant 5$.",
+    "answer": "20",
+    "explanation": "$F = 4(x + y) + y \\geqslant 4\\cdot 5 + 0 = 20$, đạt tại $(5; 0)$."
+  },
+  {
+    "id": "cd9-p6",
+    "type": "short",
+    "question": "Tìm giá trị lớn nhất của $F(x, y) = 10x + 20y$ trên miền nghiệm hệ $\\begin{cases} 0 \\leqslant x \\leqslant 4 \\\\ 0 \\leqslant y \\leqslant 3 \\\\ x + y \\leqslant 5 \\end{cases}$.",
+    "answer": "80",
+    "explanation": "Các đỉnh là $(0; 0), (4; 0), (4; 1), (2; 3), (0; 3)$. Tại $(2; 3)$: $F = 10(2) + 20(3) = 80$ (lớn nhất)."
+  }
+]
+  },
+  {
+"id": "cd-10",
+"grade": "Lớp 10",
+"code": "Chuyên đề 10",
+"title": "Tổ hợp, Xác suất cổ điển & Nhị thức Newton",
+"level": "Lớp 10 • Hay thi vận dụng",
+"summary": "Quy tắc cộng, quy tắc nhân, hoán vị, chỉnh hợp, tổ hợp, khai triển nhị thức Newton $(a+b)^n$ ($n=4, 5$) và tính xác suất theo định nghĩa cổ điển.",
+"theory": [
+  {
+    "heading": "1. Hoán vị, Chỉnh hợp, Tổ hợp",
+    "points": [
+      "Hoán vị $n$ phần tử: $P_n = n! = 1\\cdot 2\\cdots n$.",
+      "Chỉnh hợp chập $k$ của $n$ (có thứ tự): $A_n^k = \\dfrac{n!}{(n - k)!}$.",
+      "Tổ hợp chập $k$ của $n$ (không thứ tự): $C_n^k = \\dfrac{n!}{k!(n - k)!}$."
+    ]
+  },
+  {
+    "heading": "2. Định nghĩa cổ điển của xác suất",
+    "points": [
+      "Xác suất của biến cố $A$: $P(A) = \\dfrac{n(A)}{n(\\Omega)}$, luôn thỏa mãn $0 \\leqslant P(A) \\leqslant 1$.",
+      "Biến cố đối $\\overline{A}$: $P(\\overline{A}) = 1 - P(A)$."
+    ]
+  },
+  {
+    "heading": "3. Khai triển nhị thức Newton ($n = 4, 5$)",
+    "points": [
+      "$(a + b)^4 = a^4 + 4a^3b + 6a^2b^2 + 4ab^3 + b^4$.",
+      "$(a + b)^5 = a^5 + 5a^4b + 10a^3b^2 + 10a^2b^3 + 5ab^4 + b^5$."
+    ]
+  }
+],
+"examples": [
+  {
+    "title": "Ví dụ 1: Quy tắc nhân đếm cách chọn",
+    "problem": "Có $4$ áo sơ mi và $3$ quần tây. Hỏi có bao nhiêu cách chọn một bộ gồm $1$ áo và $1$ quần?",
+    "solution": "Theo quy tắc nhân, số cách chọn là $4 \\cdot 3 = 12$ cách."
+  },
+  {
+    "title": "Ví dụ 2: Chọn tập con dùng Tổ hợp",
+    "problem": "Từ $10$ học sinh, có bao nhiêu cách chọn ra một nhóm $3$ học sinh đi trực nhật?",
+    "solution": "Vì không phân biệt thứ tự nên số cách chọn là $C_{10}^3 = \\dfrac{10\\cdot 9\\cdot 8}{6} = 120$ cách."
+  },
+  {
+    "title": "Ví dụ 3: Xếp chỗ ngồi dùng Hoán vị",
+    "problem": "Có bao nhiêu cách xếp $5$ học sinh thành một hàng ngang?",
+    "solution": "Số cách xếp là $P_5 = 5! = 120$ cách."
+  },
+  {
+    "title": "Ví dụ 4: Tìm hệ số trong khai triển Newton",
+    "problem": "Tìm hệ số của $x^2$ trong khai triển $(x + 2)^4$.",
+    "solution": "Số hạng chứa $x^2$ là $C_4^2 x^2 \\cdot 2^2 = 6 \\cdot 4 x^2 = 24x^2$. Hệ số là $24$."
+  },
+  {
+    "title": "Ví dụ 5: Tính xác suất cổ điển",
+    "problem": "Một hộp có $4$ bi đỏ và $6$ bi xanh. Lấy ngẫu nhiên $2$ bi. Tính xác suất lấy được $2$ bi đỏ.",
+    "solution": "$n(\\Omega) = C_{10}^2 = 45;\\ n(A) = C_4^2 = 6 \\Rightarrow P(A) = \\dfrac{6}{45} = \\dfrac{2}{15}$."
+  }
+],
+"practice": [
+  {
+    "id": "cd10-p1",
+    "type": "mcq",
+    "question": "Số cách xếp $4$ bạn học sinh vào $4$ ghế kê thành một hàng ngang là:",
+    "options": [
+      "$24$",
+      "$16$",
+      "$4$",
+      "$12$"
+    ],
+    "answer": 0,
+    "explanation": "Số cách xếp là $4! = 24$."
+  },
+  {
+    "id": "cd10-p2",
+    "type": "mcq",
+    "question": "Số tập con gồm $2$ phần tử của một tập hợp có $6$ phần tử là:",
+    "options": [
+      "$15$",
+      "$30$",
+      "$12$",
+      "$36$"
+    ],
+    "answer": 0,
+    "explanation": "Số tập con là $C_6^2 = \\dfrac{6\\cdot 5}{2} = 15$."
+  },
+  {
+    "id": "cd10-p3",
+    "type": "mcq",
+    "question": "Gieo một con xúc xắc cân đối đồng chất $1$ lần. Xác suất để xuất hiện mặt có số chấm lớn hơn $4$ là:",
+    "options": [
+      "$\\dfrac{1}{3}$",
+      "$\\dfrac{1}{2}$",
+      "$\\dfrac{2}{3}$",
+      "$\\dfrac{1}{6}$"
+    ],
+    "answer": 0,
+    "explanation": "Các mặt lớn hơn $4$ là $\\{5; 6\\}$ ($2$ mặt). Xác suất $P = \\dfrac{2}{6} = \\dfrac{1}{3}$."
+  },
+  {
+    "id": "cd10-p4",
+    "type": "mcq",
+    "question": "Hệ số của $x^3$ trong khai triển $(x + 1)^5$ là:",
+    "options": [
+      "$10$",
+      "$5$",
+      "$20$",
+      "$15$"
+    ],
+    "answer": 0,
+    "explanation": "Số hạng chứa $x^3$ là $C_5^2 x^3 \\cdot 1^2 = 10x^3$. Vậy hệ số là $10$."
+  },
+  {
+    "id": "cd10-p5",
+    "type": "short",
+    "question": "Từ các chữ số $1, 2, 3, 4, 5$ có thể lập được bao nhiêu số tự nhiên có $2$ chữ số đôi một khác nhau?",
+    "answer": "20",
+    "explanation": "Số các số lập được là chỉnh hợp $A_5^2 = 5\\cdot 4 = 20$."
+  },
+  {
+    "id": "cd10-p6",
+    "type": "short",
+    "question": "Một hộp có $3$ bi trắng và $2$ bi đen. Lấy ngẫu nhiên $2$ bi. Tính xác suất lấy được $2$ bi khác màu.",
+    "answer": "0.6",
+    "explanation": "$n(\\Omega) = C_5^2 = 10;\\ n(A) = 3\\cdot 2 = 6 \\Rightarrow P(A) = \\dfrac{6}{10} = 0{,}6$."
+  }
+]
+  },
+  {
+"id": "cd-11",
+"grade": "Lớp 10",
+"code": "Chuyên đề 11",
+"title": "Hàm số bậc hai, Hệ thức lượng & Tọa độ mặt phẳng Oxy",
+"level": "Lớp 10 • Nền tảng thiết yếu",
+"summary": "Đỉnh parabol và dấu tam thức bậc hai; định lí côsin, định lí sin, diện tích tam giác; phương trình đường thẳng, đường tròn và elip trong mặt phẳng $Oxy$.",
+"theory": [
+  {
+    "heading": "1. Hàm số bậc hai $y = ax^2 + bx + c \\ (a \\neq 0)$",
+    "points": [
+      "Tọa độ đỉnh parabol: $I\\left(-\\dfrac{b}{2a}; -\\dfrac{\\Delta}{4a}\\right)$, trục đối xứng $x = -\\dfrac{b}{2a}$.",
+      "Nếu $a > 0$: bề lõm quay lên, đạt GTNN tại đỉnh; nếu $a < 0$: bề lõm quay xuống, đạt GTLN tại đỉnh."
+    ]
+  },
+  {
+    "heading": "2. Hệ thức lượng trong tam giác $ABC$",
+    "points": [
+      "Định lí côsin: $a^2 = b^2 + c^2 - 2bc\\cos A$.",
+      "Định lí sin: $\\dfrac{a}{\\sin A} = \\dfrac{b}{\\sin B} = \\dfrac{c}{\\sin C} = 2R$.",
+      "Diện tích tam giác: $S = \\dfrac{1}{2}bc\\sin A = \\sqrt{p(p-a)(p-b)(p-c)}$ (Heron)."
+    ]
+  },
+  {
+    "heading": "3. Phương trình đường thẳng, đường tròn & elip trong $Oxy$",
+    "points": [
+      "Đường thẳng $ax + by + c = 0$ có VTPT $\\vec{n} = (a; b)$; khoảng cách từ $M(x_0; y_0)$ đến đường thẳng là $d = \\dfrac{|ax_0 + by_0 + c|}{\\sqrt{a^2 + b^2}}$.",
+      "Đường tròn tâm $I(a; b)$ bán kính $R$: $(x - a)^2 + (y - b)^2 = R^2$.",
+      "Elip chính tắc: $\\dfrac{x^2}{a^2} + \\dfrac{y^2}{b^2} = 1 \\ (a > b > 0)$, trục lớn $2a$, trục nhỏ $2b$, tiêu cự $2c$ với $c^2 = a^2 - b^2$."
+    ]
+  }
+],
+"examples": [
+  {
+    "title": "Ví dụ 1: Tìm tọa độ đỉnh của parabol",
+    "problem": "Tìm tọa độ đỉnh của parabol $y = x^2 - 4x + 7$.",
+    "solution": "Hoành độ đỉnh $x_I = -\\dfrac{-4}{2\\cdot 1} = 2$, tung độ $y_I = 2^2 - 4(2) + 7 = 3$. Vậy đỉnh $I(2; 3)$."
+  },
+  {
+    "title": "Ví dụ 2: Tính cạnh tam giác bằng định lí côsin",
+    "problem": "Cho tam giác $ABC$ có $b = 3, c = 5$ và $\\widehat{A} = 60^\\circ$. Tính độ dài cạnh $a$.",
+    "solution": "$a^2 = 3^2 + 5^2 - 2\\cdot 3\\cdot 5\\cos 60^\\circ = 9 + 25 - 15 = 19 \\Rightarrow a = \\sqrt{19}$."
+  },
+  {
+    "title": "Ví dụ 3: Tính diện tích tam giác",
+    "problem": "Tính diện tích tam giác $ABC$ biết $AB = 4, AC = 6$ và $\\widehat{A} = 30^\\circ$.",
+    "solution": "$S = \\dfrac{1}{2}\\cdot AB\\cdot AC\\cdot\\sin A = \\dfrac{1}{2}\\cdot 4\\cdot 6\\cdot\\dfrac{1}{2} = 6$."
+  },
+  {
+    "title": "Ví dụ 4: Khoảng cách từ điểm đến đường thẳng trong Oxy",
+    "problem": "Tính khoảng cách từ $M(1; 2)$ đến đường thẳng $\\Delta: 3x + 4y - 1 = 0$.",
+    "solution": "$d(M, \\Delta) = \\dfrac{|3(1) + 4(2) - 1|}{\\sqrt{3^2 + 4^2}} = \\dfrac{10}{5} = 2$."
+  },
+  {
+    "title": "Ví dụ 5: Xác định trục lớn, trục nhỏ của elip",
+    "problem": "Cho elip $(E): \\dfrac{x^2}{25} + \\dfrac{y^2}{9} = 1$. Tìm độ dài trục lớn, trục nhỏ và tiêu cự.",
+    "solution": "Ta có $a = 5, b = 3 \\Rightarrow c = \\sqrt{25 - 9} = 4$.<br>Độ dài trục lớn $2a = 10$, trục nhỏ $2b = 6$, tiêu cự $2c = 8$."
+  }
+],
+"practice": [
+  {
+    "id": "cd11-p1",
+    "type": "mcq",
+    "question": "Trục đối xứng của parabol $y = 2x^2 - 8x + 3$ là đường thẳng:",
+    "options": [
+      "$x = 2$",
+      "$x = -2$",
+      "$x = 4$",
+      "$x = -4$"
+    ],
+    "answer": 0,
+    "explanation": "Trục đối xứng $x = -\\dfrac{b}{2a} = -\\dfrac{-8}{2\\cdot 2} = 2$."
+  },
+  {
+    "id": "cd11-p2",
+    "type": "mcq",
+    "question": "Trong mặt phẳng $Oxy$, đường tròn $(x + 2)^2 + (y - 3)^2 = 16$ có tâm $I$ và bán kính $R$ là:",
+    "options": [
+      "$I(-2; 3),\\ R = 4$",
+      "$I(2; -3),\\ R = 4$",
+      "$I(-2; 3),\\ R = 16$",
+      "$I(2; -3),\\ R = 16$"
+    ],
+    "answer": 0,
+    "explanation": "Tâm $I(-2; 3)$ và bán kính $R = \\sqrt{16} = 4$."
+  },
+  {
+    "id": "cd11-p3",
+    "type": "mcq",
+    "question": "Tập nghiệm của bất phương trình $x^2 - 5x + 6 \\leqslant 0$ là:",
+    "options": [
+      "$[2; 3]$",
+      "$(2; 3)$",
+      "$(-\\infty; 2] \\cup [3; +\\infty)$",
+      "$[-3; -2]$"
+    ],
+    "answer": 0,
+    "explanation": "Tam thức $x^2 - 5x + 6$ có $2$ nghiệm $x = 2, x = 3$ và $a = 1 > 0$ nên âm hoặc bằng $0$ trên $[2; 3]$."
+  },
+  {
+    "id": "cd11-p4",
+    "type": "mcq",
+    "question": "Cho tam giác $ABC$ có $a = 6$ và $\\widehat{A} = 30^\\circ$. Bán kính đường tròn ngoại tiếp $R$ của tam giác $ABC$ bằng:",
+    "options": [
+      "$6$",
+      "$12$",
+      "$3$",
+      "$6\\sqrt{3}$"
+    ],
+    "answer": 0,
+    "explanation": "Theo định lí sin: $2R = \\dfrac{a}{\\sin A} = \\dfrac{6}{1/2} = 12 \\Rightarrow R = 6$."
+  },
+  {
+    "id": "cd11-p5",
+    "type": "short",
+    "question": "Tính khoảng cách từ gốc tọa độ $O(0; 0)$ đến đường thẳng $d: 6x - 8y + 20 = 0$.",
+    "answer": "2",
+    "explanation": "$d(O, d) = \\dfrac{|20|}{\\sqrt{6^2 + (-8)^2}} = \\dfrac{20}{10} = 2$."
+  },
+  {
+    "id": "cd11-p6",
+    "type": "short",
+    "question": "Cho elip $(E): \\dfrac{x^2}{16} + \\dfrac{y^2}{7} = 1$. Độ dài tiêu cự của elip $(E)$ bằng bao nhiêu?",
+    "answer": "6",
+    "explanation": "Ta có $a^2 = 16, b^2 = 7 \\Rightarrow c = \\sqrt{a^2 - b^2} = \\sqrt{9} = 3$. Tiêu cự $2c = 6$."
+  }
+]
+  }
+];
+TOPICS_DATA.push(...TOPICS_GRADE_10_11);

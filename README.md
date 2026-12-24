@@ -1,6 +1,8 @@
 # ÔnThi THPT AI — Hệ thống Ôn tập & Thi thử TN THPT chuẩn GDPT 2018
 
-Dự án web tĩnh (HTML/CSS/JS + KaTeX chuẩn Toán Việt Nam) gồm 2 phần chính: **Chuyên đề ôn tập** (4 chuyên đề, 48 ví dụ, 52 bài tập) và **Đề thi tốt nghiệp** (gồm Đề chính thức TN THPT 2026 Lần 2 Mã đề 0110, Đề chính thức TN THPT 2026 Mã đề 0101 và 2 đề luyện tập chuẩn 2025, kèm hình vẽ minh họa, bảng biến thiên và lời giải chi tiết).
+Dự án web tĩnh (HTML/CSS/JS + KaTeX chuẩn Toán Việt Nam) gồm 2 phần chính:
+- **Chuyên đề ôn tập (11 chuyên đề xuyên suốt Lớp 10, 11, 12)**: 4 chuyên đề Lớp 12, 4 chuyên đề Lớp 11 và 3 chuyên đề Lớp 10 (có bộ lọc theo khối lớp, lý thuyết, 83 ví dụ minh họa và 94 bài tập luyện tập có lời giải chi tiết).
+- **Đề thi tốt nghiệp**: Đề chính thức TN THPT 2026 Lần 2 (Mã đề 0110), Đề chính thức TN THPT 2026 (Mã đề 0101) và 2 đề luyện tập chuẩn 2025 có đồng hồ đếm ngược, tự động chấm điểm và lời giải chi tiết.
 
 ## Cấu trúc thư mục
 
@@ -10,7 +12,7 @@ onthi-thpt-ai/
 ├── css/
 │   └── styles.css      # CSS tùy chỉnh hiển thị KaTeX kiểu Việt Nam
 ├── data/
-│   ├── topics.js       # 4 chuyên đề ôn tập
+│   ├── topics.js       # 11 chuyên đề ôn tập Lớp 10 - 11 - 12
 │   └── exams.js        # Ngân hàng đề thi (gồm Đề chính thức 2026 Mã 0110 & 0101)
 ├── js/
 │   ├── utils.js        # Hàm tiện ích (KaTeX, modal, toast, lưu trữ)
