@@ -115,8 +115,6 @@ function render() {
     } else {
       renderExamListView(root);
     }
-  } else if (state.activeTab === "ai-deploy") {
-    renderAiDeployView(root);
   }
   refreshIcons();
   renderMath(root);
@@ -480,9 +478,6 @@ function renderExamListView(root) {
           <h2 class="text-xl sm:text-2xl font-bold">Đề luyện tập theo cấu trúc TN THPT từ 2025</h2>
           <p class="text-slate-300 text-sm mt-1 max-w-2xl">Chấm điểm tự động chuẩn thang điểm Bộ GD&amp;ĐT: Phần I (Trắc nghiệm nhiều lựa chọn), Phần II (Đúng/Sai lũy tiến 0,1 - 0,25 - 0,5 - 1,0), Phần III (Trả lời ngắn).</p>
         </div>
-        <button id="go-to-ai-import" class="shrink-0 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white text-slate-900 font-semibold text-sm hover:bg-indigo-50 transition">
-          <i data-lucide="plus-circle" class="w-4 h-4 text-indigo-600"></i> Thêm đề từ AI (JSON)
-        </button>
       </div>
 
       <!-- Exam Cards Grid -->
@@ -582,8 +577,6 @@ function renderExamListView(root) {
       </div>
     </div>
   `;
-
-  root.querySelector("#go-to-ai-import").addEventListener("click", () => setActiveTab("ai-deploy"));
 
   root.querySelectorAll(".start-exam-btn").forEach((btn) => {
     btn.addEventListener("click", () => startExam(btn.dataset.startExam));
@@ -1226,151 +1219,6 @@ function renderExamResultView(root) {
   root.querySelector("#back-to-exams-btn").addEventListener("click", () => {
     state.examView = "list";
     render();
-  });
-}
-
-// =========================================================================
-// 8. VIEW 3: CHUẨN HÓA TÀI LIỆU BẰNG AI & TRIỂN KHAI GITHUB PAGES
-// =========================================================================
-
-function renderAiDeployView(root) {
-  root.innerHTML = `
-    <div class="fade-in space-y-6">
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <!-- Left: AI Standardization & JSON Import -->
-        <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-xs space-y-4">
-          <div class="flex items-center gap-2.5">
-            <div class="w-9 h-9 rounded-xl bg-indigo-100 text-indigo-600 flex items-center justify-center shrink-0">
-              <i data-lucide="sparkles" class="w-5 h-5"></i>
-            </div>
-            <div>
-              <h2 class="text-base sm:text-lg font-bold text-slate-900">Chuẩn hóa &amp; Nhập đề từ AI (JSON + LaTeX)</h2>
-              <p class="text-xs text-slate-500">Mở rộng ngân hàng đề cho bất kỳ môn học nào (Toán, Lý, Hóa, Sinh, Anh...)</p>
-            </div>
-          </div>
-
-          <div class="rounded-xl bg-slate-50 border border-slate-200 p-3.5 space-y-2">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-bold text-slate-700 uppercase">Bước 1: Sao chép Prompt chuẩn hóa</span>
-              <button id="copy-ai-prompt-btn" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-indigo-600 text-white text-xs font-semibold hover:bg-indigo-700 transition">
-                <i data-lucide="copy" class="w-3.5 h-3.5"></i> Sao chép Prompt
-              </button>
-            </div>
-            <p class="text-xs text-slate-600">Dán prompt này vào Gemini hoặc ChatGPT để AI tạo đề thi đúng cấu trúc JSON và công thức LaTeX tương thích KaTeX.</p>
-          </div>
-
-          <div class="space-y-2">
-            <div class="flex items-center justify-between">
-              <label for="ai-json-input" class="text-xs font-bold text-slate-700 uppercase">Bước 2: Dán mã JSON đề thi vào đây</label>
-              <button id="fill-sample-json-btn" class="text-xs font-semibold text-indigo-600 hover:underline">Điền đề mẫu Vật lí 12</button>
-            </div>
-            <textarea
-              id="ai-json-input"
-              rows="10"
-              placeholder='{ "id": "...", "title": "...", "part1": [...], "part2": [...], "part3": [...] }'
-              class="w-full p-3 rounded-xl border border-slate-300 font-mono text-xs bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
-            ></textarea>
-          </div>
-
-          <div class="flex flex-wrap gap-2">
-            <button id="import-json-exam-btn" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold transition flex items-center gap-2">
-              <i data-lucide="upload" class="w-4 h-4"></i> Thêm vào danh sách đề thi
-            </button>
-          </div>
-        </div>
-
-        <!-- Right: GitHub Pages Deployment Guide -->
-        <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-xs space-y-4">
-          <div class="flex items-center gap-2.5">
-            <div class="w-9 h-9 rounded-xl bg-slate-900 text-white flex items-center justify-center shrink-0">
-              <i data-lucide="globe" class="w-5 h-5"></i>
-            </div>
-            <div>
-              <h2 class="text-base sm:text-lg font-bold text-slate-900">Triển khai miễn phí trên GitHub Pages</h2>
-              <p class="text-xs text-slate-500">Trang web là 1 file tĩnh duy nhất (index.html), không cần máy chủ</p>
-            </div>
-          </div>
-
-          <ol class="space-y-3 text-sm text-slate-700">
-            <li class="flex gap-3 p-3 rounded-xl bg-slate-50 border border-slate-200">
-              <span class="w-6 h-6 rounded-full bg-indigo-600 text-white text-xs font-bold flex items-center justify-center shrink-0">1</span>
-              <div>
-                <div class="font-bold text-slate-900">Tạo Repository mới trên GitHub</div>
-                <p class="text-xs text-slate-600 mt-0.5">Đăng nhập <b>github.com</b> → nhấn <b>New</b> → đặt tên (VD: <code>onthi-thpt</code>), chọn chế độ <b>Public</b> rồi nhấn <b>Create repository</b>.</p>
-              </div>
-            </li>
-            <li class="flex gap-3 p-3 rounded-xl bg-slate-50 border border-slate-200">
-              <span class="w-6 h-6 rounded-full bg-indigo-600 text-white text-xs font-bold flex items-center justify-center shrink-0">2</span>
-              <div>
-                <div class="font-bold text-slate-900">Tải file <code>index.html</code> lên</div>
-                <p class="text-xs text-slate-600 mt-0.5">Chọn <b>uploading an existing file</b> → kéo thả file <code>index.html</code> này vào → nhấn <b>Commit changes</b>.</p>
-              </div>
-            </li>
-            <li class="flex gap-3 p-3 rounded-xl bg-slate-50 border border-slate-200">
-              <span class="w-6 h-6 rounded-full bg-indigo-600 text-white text-xs font-bold flex items-center justify-center shrink-0">3</span>
-              <div>
-                <div class="font-bold text-slate-900">Bật GitHub Pages</div>
-                <p class="text-xs text-slate-600 mt-0.5">Vào tab <b>Settings</b> → mục <b>Pages</b> (menu trái) → ở phần <b>Branch</b> chọn <code>main</code> và thư mục <code>/ (root)</code> → nhấn <b>Save</b>.</p>
-              </div>
-            </li>
-            <li class="flex gap-3 p-3 rounded-xl bg-emerald-50 border border-emerald-200">
-              <span class="w-6 h-6 rounded-full bg-emerald-600 text-white text-xs font-bold flex items-center justify-center shrink-0">4</span>
-              <div>
-                <div class="font-bold text-emerald-900">Chia sẻ link cho học sinh</div>
-                <p class="text-xs text-emerald-800 mt-0.5">Sau 1–2 phút, trang web sẽ hoạt động tại địa chỉ <code>https://&lt;tên-github&gt;.github.io/onthi-thpt/</code>. Học sinh làm bài được ngay trên điện thoại và máy tính!</p>
-              </div>
-            </li>
-          </ol>
-
-          <div class="rounded-xl bg-indigo-50 border border-indigo-100 p-3.5 text-xs text-indigo-800 leading-relaxed">
-            <b>Mẹo mở rộng lâu dài:</b> Để mọi học sinh cùng thấy các đề mới bạn tạo bằng AI, hãy mở file <code>index.html</code> và dán JSON đề mới vào mảng <code>DEFAULT_EXAMS</code> rồi commit lại lên GitHub.
-          </div>
-        </div>
-      </div>
-    </div>
-  `;
-
-  root.querySelector("#copy-ai-prompt-btn").addEventListener("click", () => {
-    copyTextToClipboard(AI_PROMPT_TEMPLATE, "Đã sao chép Prompt chuẩn hóa đề thi!");
-  });
-
-  root.querySelector("#fill-sample-json-btn").addEventListener("click", () => {
-    root.querySelector("#ai-json-input").value = SAMPLE_IMPORT_JSON;
-    showToast("Đã điền dữ liệu mẫu đề Vật lí 12.", "info");
-  });
-
-  root.querySelector("#import-json-exam-btn").addEventListener("click", () => {
-    const raw = root.querySelector("#ai-json-input").value.trim();
-    if (!raw) {
-      showToast("Vui lòng dán mã JSON đề thi trước.", "warning");
-      return;
-    }
-    try {
-      const parsed = JSON.parse(raw);
-      if (!parsed.title || !Array.isArray(parsed.part1) || !Array.isArray(parsed.part2) || !Array.isArray(parsed.part3)) {
-        throw new Error("Thiếu trường bắt buộc (title, part1, part2, part3).");
-      }
-      parsed.id = parsed.id || ("exam-custom-" + Date.now());
-      parsed.durationMinutes = Number(parsed.durationMinutes) || 45;
-      parsed.subject = parsed.subject || "Tổng hợp";
-      parsed.scoring = parsed.scoring || {
-        part1PerQ: 0.25,
-        part2Scale: [0, 0.1, 0.25, 0.5, 1.0],
-        part3PerQ: 0.5
-      };
-
-      const idx = state.customExams.findIndex((e) => e.id === parsed.id);
-      if (idx >= 0) state.customExams[idx] = parsed;
-      else state.customExams.push(parsed);
-
-      safeSave(STORAGE_KEYS.CUSTOM_EXAMS, state.customExams);
-      showToast(`Đã thêm "${parsed.title}" thành công!`, "success");
-      state.activeTab = "exams";
-      state.examView = "list";
-      render();
-    } catch (err) {
-      showToast("JSON không hợp lệ: " + err.message, "error");
-    }
   });
 }
 

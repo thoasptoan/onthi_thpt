@@ -10,6 +10,10 @@ function renderMath(container) {
           { left: "$$", right: "$$", display: true },
           { left: "$", right: "$", display: false }
         ],
+        macros: {
+          "\\le": "\\leqslant",
+          "\\ge": "\\geqslant"
+        },
         throwOnError: false
       });
     } catch (e) {
