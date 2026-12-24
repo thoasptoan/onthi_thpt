@@ -25,7 +25,7 @@ function safeSave(key, value) {
 }
 
 const state = {
-  activeTab: "topics", // 'topics' | 'exams' | 'ai-deploy'
+  activeTab: "exams", // 'topics' | 'exams'
   selectedTopicId: TOPICS_DATA[0].id,
   topicSubTab: "theory", // 'theory' | 'examples' | 'practice'
   topicProgress: safeLoad(STORAGE_KEYS.TOPIC_PROGRESS, {}),
@@ -744,6 +744,7 @@ function renderExamTakingView(root) {
                       <i data-lucide="flag" class="w-4 h-4"></i>
                     </button>
                   </div>
+                  ${q.visualHtml || ""}
                   <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                     ${q.options.map((opt, idx) => {
                       const active = picked === idx;
@@ -791,6 +792,7 @@ function renderExamTakingView(root) {
                     </button>
                   </div>
 
+                  ${q.visualHtml || ""}
                   <div class="divide-y divide-slate-100 border border-slate-200 rounded-xl overflow-hidden">
                     ${q.items.map((item) => {
                       const val = ansObj[item.label];
@@ -845,6 +847,7 @@ function renderExamTakingView(root) {
                       <i data-lucide="flag" class="w-4 h-4"></i>
                     </button>
                   </div>
+                  ${q.visualHtml || ""}
                   <div class="flex items-center gap-3">
                     <label class="text-xs font-semibold text-slate-500">Đáp số:</label>
                     <input
@@ -1137,12 +1140,14 @@ function renderExamResultView(root) {
                   ${isOk ? `+${exam.scoring.part1PerQ}đ` : "0đ"}
                 </span>
               </div>
+              ${q.visualHtml || ""}
               <div class="text-xs sm:text-sm flex flex-wrap gap-4 math-box">
                 <span>Bạn chọn: <b class="${isOk ? "text-emerald-700" : "text-rose-600"}">${uAns !== undefined ? `${labels[uAns]}. ${escapeHtml(q.options[uAns])}` : "Chưa chọn"}</b></span>
                 <span>Đáp án đúng: <b class="text-emerald-700">${labels[q.answer]}. ${escapeHtml(q.options[q.answer])}</b></span>
               </div>
               <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-sm text-slate-700 math-box">
-                <span class="font-bold text-slate-900 text-xs uppercase mr-1">Lời giải:</span> ${escapeHtml(q.explanation)}
+                <div class="font-bold text-slate-900 text-xs uppercase mb-1">Lời giải chi tiết:</div>
+                <div>${q.explanation}</div>
               </div>
             </div>
           `;
@@ -1176,7 +1181,7 @@ function renderExamResultView(root) {
                           Bạn chọn: ${uVal === true ? "Đúng" : uVal === false ? "Sai" : "Bỏ trống"} • Đáp án: ${item.answer ? "Đúng" : "Sai"}
                         </span>
                       </div>
-                      <div class="text-xs text-slate-600 math-box">${escapeHtml(item.explanation)}</div>
+                      <div class="text-xs sm:text-sm text-slate-700 math-box pt-1">${item.explanation}</div>
                     </div>
                   `;
                 }).join("")}
@@ -1201,12 +1206,14 @@ function renderExamResultView(root) {
                   ${isOk ? `+${exam.scoring.part3PerQ}đ` : "0đ"}
                 </span>
               </div>
+              ${q.visualHtml || ""}
               <div class="text-xs sm:text-sm flex flex-wrap gap-4">
                 <span>Bạn nhập: <b class="${isOk ? "text-emerald-700" : "text-rose-600"}">${rawU ? escapeHtml(rawU) : "Bỏ trống"}</b></span>
                 <span>Đáp án đúng: <b class="text-emerald-700">${escapeHtml(q.answer)}</b></span>
               </div>
               <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-sm text-slate-700 math-box">
-                <span class="font-bold text-slate-900 text-xs uppercase mr-1">Lời giải:</span> ${escapeHtml(q.explanation)}
+                <div class="font-bold text-slate-900 text-xs uppercase mb-1">Lời giải chi tiết:</div>
+                <div>${q.explanation}</div>
               </div>
             </div>
           `;
