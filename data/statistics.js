@@ -795,7 +795,7 @@ TOPICS_DATA.forEach((topic) => {
   }
 
   // Áp dụng bảng mức độ đã rà soát thủ công chuẩn Ma trận Bộ GD&ĐT cho toàn bộ ví dụ
-  const EXACT_EX_LEVELS = {"cd-1": ["Thông hiểu", "Thông hiểu", "Thông hiểu", "Thông hiểu", "Nhận biết", "Thông hiểu", "Thông hiểu", "Vận dụng", "Thông hiểu", "Nhận biết", "Thông hiểu", "Vận dụng", "Vận dụng", "Vận dụng", "Vận dụng"], "cd-2": ["Nhận biết", "Thông hiểu", "Nhận biết", "Nhận biết", "Thông hiểu", "Thông hiểu", "Thông hiểu", "Thông hiểu", "Thông hiểu", "Thông hiểu", "Thông hiểu", "Thông hiểu", "Vận dụng", "Vận dụng", "Vận dụng", "Vận dụng", "Vận dụng", "Thông hiểu", "Thông hiểu"], "cd-3": ["Nhận biết", "Thông hiểu", "Nhận biết", "Thông hiểu", "Nhận biết", "Nhận biết", "Nhận biết", "Thông hiểu", "Thông hiểu", "Nhận biết", "Thông hiểu", "Nhận biết", "Vận dụng", "Vận dụng", "Thông hiểu"], "cd-4": ["Nhận biết", "Nhận biết", "Thông hiểu", "Thông hiểu", "Thông hiểu", "Nhận biết", "Nhận biết", "Vận dụng", "Vận dụng", "Vận dụng", "Vận dụng", "Vận dụng", "Vận dụng", "Vận dụng", "Vận dụng", "Vận dụng", "Vận dụng"], "cd-5": ["Nhận biết", "Nhận biết", "Thông hiểu", "Thông hiểu", "Thông hiểu", "Vận dụng", "Thông hiểu", "Thông hiểu"], "cd-6": ["Nhận biết", "Thông hiểu", "Thông hiểu", "Thông hiểu", "Nhận biết", "Vận dụng", "Vận dụng", "Thông hiểu"], "cd-7": ["Nhận biết", "Nhận biết", "Nhận biết", "Thông hiểu", "Thông hiểu", "Vận dụng", "Vận dụng", "Thông hiểu"], "cd-8": ["Thông hiểu", "Thông hiểu", "Thông hiểu", "Thông hiểu", "Nhận biết", "Thông hiểu", "Vận dụng", "Vận dụng"], "cd-9": ["Nhận biết", "Thông hiểu", "Thông hiểu", "Nhận biết", "Nhận biết", "Vận dụng", "Vận dụng", "Vận dụng"], "cd-10": ["Nhận biết", "Nhận biết", "Nhận biết", "Thông hiểu", "Thông hiểu", "Vận dụng", "Thông hiểu", "Vận dụng"], "cd-11": ["Thông hiểu", "Thông hiểu", "Thông hiểu", "Thông hiểu", "Thông hiểu", "Thông hiểu", "Vận dụng", "Vận dụng"], "cd-12": ["Thông hiểu", "Nhận biết", "Nhận biết", "Thông hiểu", "Thông hiểu", "Vận dụng", "Vận dụng", "Thông hiểu"], "cd-13": ["Thông hiểu", "Thông hiểu", "Thông hiểu", "Thông hiểu", "Thông hiểu", "Thông hiểu", "Nhận biết", "Thông hiểu", "Nhận biết", "Vận dụng", "Vận dụng", "Thông hiểu"]};
+  const EXACT_EX_LEVELS = {"cd-1": ["Thông hiểu", "Thông hiểu", "Thông hiểu", "Thông hiểu", "Nhận biết", "Thông hiểu", "Thông hiểu", "Vận dụng", "Thông hiểu", "Nhận biết", "Thông hiểu", "Vận dụng cao", "Vận dụng", "Vận dụng", "Vận dụng"], "cd-2": ["Nhận biết", "Thông hiểu", "Nhận biết", "Nhận biết", "Thông hiểu", "Thông hiểu", "Thông hiểu", "Thông hiểu", "Thông hiểu", "Thông hiểu", "Thông hiểu", "Thông hiểu", "Vận dụng cao", "Vận dụng", "Vận dụng cao", "Vận dụng", "Vận dụng cao", "Thông hiểu", "Thông hiểu"], "cd-3": ["Nhận biết", "Thông hiểu", "Nhận biết", "Thông hiểu", "Nhận biết", "Nhận biết", "Nhận biết", "Thông hiểu", "Thông hiểu", "Nhận biết", "Thông hiểu", "Nhận biết", "Vận dụng cao", "Vận dụng", "Thông hiểu"], "cd-4": ["Nhận biết", "Nhận biết", "Thông hiểu", "Thông hiểu", "Vận dụng", "Nhận biết", "Nhận biết", "Vận dụng", "Vận dụng cao", "Vận dụng", "Vận dụng", "Vận dụng cao", "Vận dụng cao", "Vận dụng cao", "Vận dụng cao", "Vận dụng", "Vận dụng"], "cd-5": ["Nhận biết", "Nhận biết", "Thông hiểu", "Thông hiểu", "Thông hiểu", "Vận dụng", "Thông hiểu", "Vận dụng"], "cd-6": ["Nhận biết", "Thông hiểu", "Thông hiểu", "Thông hiểu", "Nhận biết", "Vận dụng", "Vận dụng", "Thông hiểu"], "cd-7": ["Nhận biết", "Nhận biết", "Nhận biết", "Thông hiểu", "Vận dụng", "Vận dụng", "Vận dụng", "Thông hiểu"], "cd-8": ["Thông hiểu", "Thông hiểu", "Thông hiểu", "Vận dụng", "Nhận biết", "Thông hiểu", "Vận dụng", "Vận dụng cao"], "cd-9": ["Nhận biết", "Thông hiểu", "Thông hiểu", "Nhận biết", "Nhận biết", "Vận dụng", "Vận dụng", "Vận dụng cao"], "cd-10": ["Nhận biết", "Nhận biết", "Nhận biết", "Thông hiểu", "Thông hiểu", "Vận dụng", "Thông hiểu", "Vận dụng"], "cd-11": ["Thông hiểu", "Thông hiểu", "Thông hiểu", "Thông hiểu", "Thông hiểu", "Vận dụng", "Vận dụng", "Vận dụng cao"], "cd-12": ["Thông hiểu", "Nhận biết", "Nhận biết", "Thông hiểu", "Thông hiểu", "Vận dụng", "Vận dụng", "Thông hiểu"], "cd-13": ["Thông hiểu", "Thông hiểu", "Thông hiểu", "Thông hiểu", "Thông hiểu", "Thông hiểu", "Nhận biết", "Thông hiểu", "Nhận biết", "Vận dụng", "Vận dụng", "Thông hiểu"]};
   topic.examples.forEach((ex, i) => {
     const mapped = EXACT_EX_LEVELS[topic.id] && EXACT_EX_LEVELS[topic.id][i];
     if (mapped) ex.level = mapped;
@@ -806,7 +806,13 @@ TOPICS_DATA.forEach((topic) => {
       .replace(/^Ví dụ\s*\d*\s*(\([^)]*\))?\s*:\s*/i, "")
       .replace(/^Ví dụ\s*\d*\s*\(Nâng cao\s*[—-]\s*/i, "")
       .replace(/\)$/, (m, offset, str) => (str.includes("(") ? m : ""));
-    ex.title = `Ví dụ ${i + 1} (${ex.level}): ${cleanTitle}`;
+    ex._cleanTitle = cleanTitle;
+  });
+  const LEVEL_ORDER = { "Nhận biết": 0, "Thông hiểu": 1, "Vận dụng": 2, "Vận dụng cao": 3 };
+  topic.examples.sort((a, b) => (LEVEL_ORDER[a.level] ?? 1) - (LEVEL_ORDER[b.level] ?? 1));
+  topic.examples.forEach((ex, i) => {
+    ex.title = `Ví dụ ${i + 1} (${ex.level}): ${ex._cleanTitle}`;
+    delete ex._cleanTitle;
   });
 
   // Gắn mức độ chuẩn (Nhận biết / Thông hiểu / Vận dụng) cho toàn bộ câu luyện tập
@@ -824,4 +830,9 @@ TOPICS_DATA.forEach((topic) => {
     // Xóa prefix [Nâng cao — ...] cũ nếu có để hiển thị gọn với (Vận dụng) ngay bên cạnh số câu
     q.question = q.question.replace(/^\[Nâng cao[^\]]*\]\s*/i, "");
   });
+  const VDC_IDS = new Set(["cd1-vd2", "cd1-vd3", "cd2-p15", "cd2-p17", "cd2-p18", "cd2-p19", "cd3-vd1", "cd4-p15", "cd4-p17", "cd4-p19", "cd4-p21", "cd4-vd2", "cd6-vd2", "cd7-vd1", "cd8-vd3", "cd9-vd3", "cd11-vd1", "cd11-vd2", "cd12-vd1", "cd13-vd3"]);
+  topic.practice.forEach((q) => {
+    if (VDC_IDS.has(q.id)) q.level = "Vận dụng cao";
+  });
+  topic.practice.sort((a, b) => (LEVEL_ORDER[a.level] ?? 1) - (LEVEL_ORDER[b.level] ?? 1));
 });
