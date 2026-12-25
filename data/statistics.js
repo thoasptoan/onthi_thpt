@@ -794,20 +794,18 @@ TOPICS_DATA.forEach((topic) => {
     topic.practice.push(...add.practice);
   }
 
-  // Gắn mức độ chuẩn (Nhận biết / Thông hiểu / Vận dụng) cho toàn bộ ví dụ
+  // Áp dụng bảng mức độ đã rà soát thủ công chuẩn Ma trận Bộ GD&ĐT cho toàn bộ ví dụ
+  const EXACT_EX_LEVELS = {"cd-1": ["Thông hiểu", "Thông hiểu", "Thông hiểu", "Thông hiểu", "Nhận biết", "Thông hiểu", "Thông hiểu", "Vận dụng", "Thông hiểu", "Nhận biết", "Thông hiểu", "Vận dụng", "Vận dụng", "Vận dụng", "Vận dụng"], "cd-2": ["Nhận biết", "Thông hiểu", "Nhận biết", "Nhận biết", "Thông hiểu", "Thông hiểu", "Thông hiểu", "Thông hiểu", "Thông hiểu", "Thông hiểu", "Thông hiểu", "Thông hiểu", "Vận dụng", "Vận dụng", "Vận dụng", "Vận dụng", "Vận dụng", "Thông hiểu", "Thông hiểu"], "cd-3": ["Nhận biết", "Thông hiểu", "Nhận biết", "Thông hiểu", "Nhận biết", "Nhận biết", "Nhận biết", "Thông hiểu", "Thông hiểu", "Nhận biết", "Thông hiểu", "Nhận biết", "Vận dụng", "Vận dụng", "Thông hiểu"], "cd-4": ["Nhận biết", "Nhận biết", "Thông hiểu", "Thông hiểu", "Thông hiểu", "Nhận biết", "Nhận biết", "Vận dụng", "Vận dụng", "Vận dụng", "Vận dụng", "Vận dụng", "Vận dụng", "Vận dụng", "Vận dụng", "Vận dụng", "Vận dụng"], "cd-5": ["Nhận biết", "Nhận biết", "Thông hiểu", "Thông hiểu", "Thông hiểu", "Vận dụng", "Thông hiểu", "Thông hiểu"], "cd-6": ["Nhận biết", "Thông hiểu", "Thông hiểu", "Thông hiểu", "Nhận biết", "Vận dụng", "Vận dụng", "Thông hiểu"], "cd-7": ["Nhận biết", "Nhận biết", "Nhận biết", "Thông hiểu", "Thông hiểu", "Vận dụng", "Vận dụng", "Thông hiểu"], "cd-8": ["Thông hiểu", "Thông hiểu", "Thông hiểu", "Thông hiểu", "Nhận biết", "Thông hiểu", "Vận dụng", "Vận dụng"], "cd-9": ["Nhận biết", "Thông hiểu", "Thông hiểu", "Nhận biết", "Nhận biết", "Vận dụng", "Vận dụng", "Vận dụng"], "cd-10": ["Nhận biết", "Nhận biết", "Nhận biết", "Thông hiểu", "Thông hiểu", "Vận dụng", "Thông hiểu", "Vận dụng"], "cd-11": ["Thông hiểu", "Thông hiểu", "Thông hiểu", "Thông hiểu", "Thông hiểu", "Thông hiểu", "Vận dụng", "Vận dụng"], "cd-12": ["Thông hiểu", "Nhận biết", "Nhận biết", "Thông hiểu", "Thông hiểu", "Vận dụng", "Vận dụng", "Thông hiểu"], "cd-13": ["Thông hiểu", "Thông hiểu", "Thông hiểu", "Thông hiểu", "Thông hiểu", "Thông hiểu", "Nhận biết", "Thông hiểu", "Nhận biết", "Vận dụng", "Vận dụng", "Thông hiểu"]};
   topic.examples.forEach((ex, i) => {
-    if (!ex.level) {
-      const t = (ex.title || "").toLowerCase();
-      if (t.includes("nâng cao") || t.includes("tối ưu") || t.includes("bayes") || t.includes("bậc thang") || t.includes("tham số") || t.includes("bù trừ") || t.includes("đa giác") || t.includes("chia hết cho 11") || t.includes("bình phương")) {
-        ex.level = "Vận dụng";
-      } else if (i < 2 || t.includes("xác định") || t.includes("cơ bản") || t.includes("bảng nguyên hàm") || t.includes("khoảng biến thiên")) {
-        ex.level = "Nhận biết";
-      } else {
-        ex.level = "Thông hiểu";
-      }
-    }
-    // Đánh số lại Ví dụ thống nhất và mở ngoặc mức độ ngay bên cạnh
-    const cleanTitle = ex.title.replace(/^Ví dụ\s*\d*\s*(\([^)]*\))?\s*:\s*/i, "");
+    const mapped = EXACT_EX_LEVELS[topic.id] && EXACT_EX_LEVELS[topic.id][i];
+    if (mapped) ex.level = mapped;
+    else if (!ex.level) ex.level = "Thông hiểu";
+
+    // Chuẩn hóa tiêu đề sạch (bỏ số Ví dụ cũ & tiền tố Nâng cao trùng lặp) rồi mở ngoặc mức độ ngay bên cạnh
+    let cleanTitle = ex.title
+      .replace(/^Ví dụ\s*\d*\s*(\([^)]*\))?\s*:\s*/i, "")
+      .replace(/^Ví dụ\s*\d*\s*\(Nâng cao\s*[—-]\s*/i, "")
+      .replace(/\)$/, (m, offset, str) => (str.includes("(") ? m : ""));
     ex.title = `Ví dụ ${i + 1} (${ex.level}): ${cleanTitle}`;
   });
 
