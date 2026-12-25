@@ -27,8 +27,8 @@ function safeSave(key, value) {
 const state = {
   activeTab: "topics", // 'topics' | 'exams'
   selectedGrade: "all", // 'all' | 'Lớp 12' | 'Lớp 11' | 'Lớp 10'
-  selectedTopicId: "cd-4",
-  topicSubTab: "practice", // 'theory' | 'examples' | 'practice'
+  selectedTopicId: "cd-13",
+  topicSubTab: "theory", // 'theory' | 'examples' | 'practice'
   topicProgress: safeLoad(STORAGE_KEYS.TOPIC_PROGRESS, {}),
   topicDraftAnswers: {},
 
@@ -140,9 +140,10 @@ function getTopicCompletion(topic) {
 }
 
 function renderTopicsView(root) {
+  const matchGrade = (t, g) => (Array.isArray(t.grades) ? t.grades.includes(g) : t.grade === g);
   const filteredTopics = state.selectedGrade === "all"
     ? TOPICS_DATA
-    : TOPICS_DATA.filter((t) => t.grade === state.selectedGrade);
+    : TOPICS_DATA.filter((t) => matchGrade(t, state.selectedGrade));
   const currentTopic = filteredTopics.find((t) => t.id === state.selectedTopicId) || filteredTopics[0] || TOPICS_DATA[0];
   state.selectedTopicId = currentTopic.id;
   const totalPractice = TOPICS_DATA.reduce((acc, t) => acc + t.practice.length, 0);
@@ -184,7 +185,7 @@ function renderTopicsView(root) {
           <div class="flex flex-wrap items-center gap-1.5 bg-white p-1.5 rounded-xl border border-slate-200">
             ${["all", "Lớp 12", "Lớp 11", "Lớp 10"].map((g) => {
               const active = state.selectedGrade === g;
-              const label = g === "all" ? `Tất cả (${TOPICS_DATA.length})` : `${g} (${TOPICS_DATA.filter((x) => x.grade === g).length})`;
+              const label = g === "all" ? `Tất cả (${TOPICS_DATA.length})` : `${g} (${TOPICS_DATA.filter((x) => matchGrade(x, g)).length})`;
               return `<button data-grade="${g}" class="grade-filter-btn flex-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold transition whitespace-nowrap ${
                 active ? "bg-indigo-600 text-white shadow-xs" : "text-slate-600 hover:bg-slate-100"
               }">${label}</button>`;
@@ -199,7 +200,9 @@ function renderTopicsView(root) {
                 ? "bg-indigo-50 text-indigo-700"
                 : t.grade === "Lớp 11"
                   ? "bg-emerald-50 text-emerald-700"
-                  : "bg-amber-50 text-amber-700";
+                  : t.grade === "Lớp 10"
+                    ? "bg-amber-50 text-amber-700"
+                    : "bg-purple-100 text-purple-800";
               return `
                 <button data-topic-id="${t.id}" class="topic-select-btn w-full text-left p-4 rounded-xl border transition ${
                   isSelected
