@@ -27,7 +27,7 @@ function safeSave(key, value) {
 const state = {
   activeTab: "topics", // 'topics' | 'exams'
   selectedGrade: "all", // 'all' | 'Lớp 12' | 'Lớp 11' | 'Lớp 10'
-  selectedTopicId: TOPICS_DATA[0].id,
+  selectedTopicId: "cd-2",
   topicSubTab: "theory", // 'theory' | 'examples' | 'practice'
   topicProgress: safeLoad(STORAGE_KEYS.TOPIC_PROGRESS, {}),
   topicDraftAnswers: {},
@@ -428,7 +428,7 @@ function renderTopicSubTabContent(topic) {
                 <div class="font-bold text-slate-900 text-xs uppercase tracking-wider mb-1">
                   Đáp án đúng: <span class="text-emerald-700">${q.type === "mcq" ? labels[q.answer] : escapeHtml(q.answer)}</span>
                 </div>
-                <div class="math-box">${escapeHtml(q.explanation)}</div>
+                <div class="math-box">${q.explanation}</div>
               </div>
             ` : ""}
           </div>

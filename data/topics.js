@@ -1982,3 +1982,83 @@ const TOPICS_GRADE_10_11 = [
   }
 ];
 TOPICS_DATA.push(...TOPICS_GRADE_10_11);
+
+// Bổ sung ví dụ & bài tập nâng cao chuẩn đề TN THPT 2025–2026 cho Chuyên đề 2 (Tích phân)
+const ADVANCED_CD2_CONTENT = {
+  "examples": [
+{
+  "title": "Ví dụ 13 (Nâng cao 2025–2026): Mô hình bơm nước tốc độ dạng Parabol",
+  "problem": "Một thiết bị bơm nước vào bể không có nước trong $6$ giờ ($0 \\leqslant t \\leqslant 6$) với tốc độ $f(t)\\ \\text{(m}^3\\text{/giờ)}$ có đồ thị là một phần parabol đi qua gốc tọa độ $O(0; 0)$ và hai điểm $A(2; 4), B(4; 4)$. Tìm biểu thức $f(t)$ và tính tổng lượng nước bơm được vào bể sau $6$ giờ.",
+  "solution": "Đặt $f(t) = at^2 + bt + c$. Đồ thị đi qua $O(0; 0) \\Rightarrow c = 0$.<br>Đi qua $A(2; 4)$ và $B(4; 4)$ ta có hệ $\\begin{cases} 4a + 2b = 4 \\\\ 16a + 4b = 4 \\end{cases} \\Leftrightarrow \\begin{cases} a = -\\dfrac{1}{2} \\\\ b = 3 \\end{cases} \\Rightarrow f(t) = 3t - \\dfrac{1}{2}t^2$.<br>Tổng lượng nước bơm được sau $6$ giờ là:<br>$$V = \\int_0^6 \\left(3t - \\dfrac{1}{2}t^2\\right)dt = \\left.\\left(\\dfrac{3}{2}t^2 - \\dfrac{1}{6}t^3\\right)\\right|_0^6 = 54 - 36 = 18\\ \\text{m}^3$$"
+},
+{
+  "title": "Ví dụ 14 (Nâng cao 2025–2026): Chuyển động ô tô hãm phanh dừng hẳn",
+  "problem": "Một ô tô đang chạy với vận tốc $20\\ \\text{m/s}$ thì người lái đạp phanh; từ thời điểm đó, ô tô chuyển động chậm dần đều với vận tốc $v(t) = -4t + 20\\ \\text{(m/s)}$. Tính quãng đường ô tô đi được kể từ lúc đạp phanh đến khi dừng hẳn.",
+  "solution": "Ô tô dừng hẳn khi $v(t) = 0 \\Leftrightarrow -4t + 20 = 0 \\Leftrightarrow t = 5\\ \\text{(s)}$.<br>Quãng đường đi được từ $t = 0$ đến $t = 5$ là:<br>$$S = \\int_0^5 (-4t + 20)\\,dt = \\left.(-2t^2 + 20t)\\right|_0^5 = -50 + 100 = 50\\ \\text{m}$$"
+},
+{
+  "title": "Ví dụ 15 (Nâng cao — dạng Đề 2026 Mã 0101): Thể tích hạt cườm Elip khoét lỗ hình trụ",
+  "problem": "Quay hình phẳng giới hạn bởi trục $Ox$ và nửa trên elip $\\dfrac{x^2}{4} + \\dfrac{y^2}{1} = 1$ ($1$ đơn vị $= 1\\ \\text{cm}$) quanh trục $Ox$, sau đó khoan dọc theo trục $Ox$ một lỗ hình trụ bán kính $r = 0{,}6\\ \\text{cm}$. Tính thể tích phần còn lại của hạt cườm (làm tròn đến hàng phần trăm).",
+  "solution": "Nửa trên elip có $y^2 = 1 - \\dfrac{x^2}{4}$. Giao điểm với đường thẳng $y = 0{,}6$:<br>$1 - \\dfrac{x^2}{4} = 0{,}36 \\Leftrightarrow x^2 = 2{,}56 \\Leftrightarrow x = \\pm 1{,}6$.<br>Thể tích phần còn lại:<br>$$V = \\pi \\int_{-1{,}6}^{1{,}6} \\left(1 - \\dfrac{x^2}{4} - 0{,}36\\right)dx = 2\\pi \\left.\\left(0{,}64x - \\dfrac{x^3}{12}\\right)\\right|_0^{1{,}6} = \\dfrac{4{,}096\\pi}{3} \\approx 4{,}29\\ \\text{cm}^3$$"
+},
+{
+  "title": "Ví dụ 16 (Nâng cao 2025–2026): Cổng vòm Parabol và bài toán chi phí",
+  "problem": "Một cổng chào hình parabol có chiều rộng chân cổng $4\\ \\text{m}$ và chiều cao $4\\ \\text{m}$. Người ta ốp kín mặt cổng bằng vật liệu trang trí với giá $500$ nghìn đồng/$\\text{m}^2$. Tính tổng chi phí (làm tròn đến hàng đơn vị nghìn đồng).",
+  "solution": "Chọn hệ trục $Oxy$ sao cho đỉnh parabol là $(0; 4)$ và chân cổng ở $(-2; 0), (2; 0)$. Phương trình parabol là $y = 4 - x^2$.<br>Diện tích mặt cổng: $S = \\displaystyle\\int_{-2}^2 (4 - x^2)\\,dx = 2\\left.\\left(4x - \\dfrac{x^3}{3}\\right)\\right|_0^2 = \\dfrac{32}{3}\\ \\text{m}^2$.<br>Tổng chi phí: $\\dfrac{32}{3} \\cdot 500 \\approx 5333$ nghìn đồng."
+},
+{
+  "title": "Ví dụ 17 (Nâng cao — dạng Đề 2026 Mã 0110): Thể tích vật thể giới hạn bởi Đường tròn và Elip",
+  "problem": "Trên mặt phẳng $Oxy$ ($1$ đơn vị $= 1\\ \\text{cm}$), gọi $(H)$ là hình phẳng nằm phía trên elip $\\dfrac{x^2}{64} + \\dfrac{y^2}{12} = 1$ và phía trong đường tròn $x^2 + y^2 = 25$. Tính thể tích khối tròn xoay khi quay $(H)$ quanh trục $Ox$ (làm tròn đến hàng phần mười).",
+  "solution": "Nửa trên đường tròn: $y^2 = 25 - x^2$; nửa trên elip: $y^2 = 12 - \\dfrac{3}{16}x^2$.<br>Hoành độ giao điểm: $25 - x^2 = 12 - \\dfrac{3}{16}x^2 \\Leftrightarrow \\dfrac{13}{16}x^2 = 13 \\Leftrightarrow x = \\pm 4$.<br>Thể tích khối tròn xoay:<br>$$V = 2\\pi \\int_0^4 \\left(13 - \\dfrac{13}{16}x^2\\right)dx = 2\\pi \\left.\\left(13x - \\dfrac{13}{48}x^3\\right)\\right|_0^4 = \\dfrac{208\\pi}{3} \\approx 217{,}8\\ \\text{cm}^3$$"
+}
+  ],
+  "practice": [
+{
+  "id": "cd2-p14",
+  "type": "short",
+  "question": "[Nâng cao — Dạng Đề 2026] Một hệ thống pin mặt trời có tốc độ lưu trữ năng lượng điện $f(t) = -0{,}6t^2 + 6t\\ \\text{(kW)}$ ($0 \\leqslant t \\leqslant 10$, tính theo giờ). Tính năng lượng điện ($\\text{kWh}$) lưu trữ được từ thời điểm $t = 2$ đến thời điểm $t = 5$.",
+  "answer": "39.6",
+  "explanation": "Năng lượng lưu trữ từ $t = 2$ đến $t = 5$ là:<br>$\\Delta F = \\displaystyle\\int_2^5 (-0{,}6t^2 + 6t)\\,dt = \\left.(-0{,}2t^3 + 3t^2)\\right|_2^5 = (-25 + 75) - (-1{,}6 + 12) = 50 - 10{,}4 = 39{,}6\\ \\text{kWh}$."
+},
+{
+  "id": "cd2-p15",
+  "type": "short",
+  "question": "[Nâng cao — Dạng Đề 2026] Thiết bị bơm nước vào bể rỗng với tốc độ $f(t) = 4t - \\dfrac{t^2}{2}\\ \\text{(m}^3\\text{/giờ)}$ ($0 \\leqslant t \\leqslant 8$). Tại thời điểm tốc độ bơm đạt lớn nhất, lượng nước trong bể bằng bao nhiêu mét khối (làm tròn đến hàng phần trăm)?",
+  "answer": "21.33",
+  "explanation": "Parabol $f(t) = -\\dfrac{1}{2}(t - 4)^2 + 8$ đạt giá trị lớn nhất tại $t = 4$ giờ.<br>Lượng nước trong bể lúc $t = 4$: $V(4) = \\displaystyle\\int_0^4 \\left(4t - \\dfrac{t^2}{2}\\right)dt = \\left.\\left(2t^2 - \\dfrac{t^3}{6}\\right)\\right|_0^4 = 32 - \\dfrac{32}{3} = \\dfrac{64}{3} \\approx 21{,}33\\ \\text{m}^3$."
+},
+{
+  "id": "cd2-p16",
+  "type": "short",
+  "question": "[Nâng cao — Dạng Đề 2025] Một xe máy đang chạy với vận tốc $12\\ \\text{m/s}$ thì hãm phanh, chuyển động chậm dần đều với gia tốc $a(t) = -3\\ \\text{m/s}^2$. Tính quãng đường xe máy đi được từ lúc bắt đầu hãm phanh đến khi dừng hẳn (đơn vị: mét).",
+  "answer": "24",
+  "explanation": "Vận tốc $v(t) = \\displaystyle\\int (-3)\\,dt = -3t + C$. Vì $v(0) = 12 \\Rightarrow v(t) = -3t + 12$.<br>Xe dừng hẳn khi $v(t) = 0 \\Leftrightarrow t = 4\\ \\text{(s)}$. Quãng đường $S = \\displaystyle\\int_0^4 (-3t + 12)\\,dt = \\left.\\left(-\\dfrac{3}{2}t^2 + 12t\\right)\\right|_0^4 = -24 + 48 = 24\\ \\text{m}$."
+},
+{
+  "id": "cd2-p17",
+  "type": "short",
+  "question": "[Nâng cao — Dạng Đề 2026] Một viên bi hình cầu bán kính $R = 5\\ \\text{cm}$ được khoan xuyên tâm một lỗ hình trụ bán kính $r = 3\\ \\text{cm}$. Tính thể tích phần còn lại của viên bi (làm tròn đến hàng phần mười, đơn vị $\\text{cm}^3$).",
+  "answer": "268.1",
+  "explanation": "Mặt cắt nửa đường tròn $y^2 = 25 - x^2$ cắt đường $y = 3$ tại $x = \\pm\\sqrt{25 - 9} = \\pm 4$.<br>Thể tích phần còn lại: $V = 2\\pi\\displaystyle\\int_0^4 [(25 - x^2) - 9]\\,dx = 2\\pi\\left.\\left(16x - \\dfrac{x^3}{3}\\right)\\right|_0^4 = \\dfrac{256\\pi}{3} \\approx 268{,}1\\ \\text{cm}^3$."
+},
+{
+  "id": "cd2-p18",
+  "type": "short",
+  "question": "[Nâng cao — Dạng Đề 2025] Một hoa văn trang trí được giới hạn bởi hai parabol $y = x^2$ và $y = 8 - x^2$ (đơn vị: $\\text{dm}$). Tính diện tích của hoa văn đó (làm tròn đến hàng phần trăm, đơn vị $\\text{dm}^2$).",
+  "answer": "21.33",
+  "explanation": "Hoành độ giao điểm: $x^2 = 8 - x^2 \\Leftrightarrow x = \\pm 2$.<br>Diện tích: $S = \\displaystyle\\int_{-2}^2 (8 - 2x^2)\\,dx = 2\\left.\\left(8x - \\dfrac{2}{3}x^3\\right)\\right|_0^2 = \\dfrac{64}{3} \\approx 21{,}33\\ \\text{dm}^2$."
+},
+{
+  "id": "cd2-p19",
+  "type": "short",
+  "question": "[Nâng cao — Dạng Đề 2025] Thể tích khối tròn xoay tạo thành khi quay hình phẳng giới hạn bởi đồ thị $y = \\sqrt{3x}$ và đường thẳng $y = x$ quanh trục $Ox$ có dạng $V = k\\pi$. Hãy tìm giá trị của $k$.",
+  "answer": "4.5",
+  "explanation": "Hoành độ giao điểm: $\\sqrt{3x} = x \\Leftrightarrow x^2 = 3x \\Leftrightarrow x = 0$ hoặc $x = 3$.<br>$V = \\pi\\displaystyle\\int_0^3 (3x - x^2)\\,dx = \\pi\\left.\\left(\\dfrac{3}{2}x^2 - \\dfrac{x^3}{3}\\right)\\right|_0^3 = \\pi\\left(\\dfrac{27}{2} - 9\\right) = 4{,}5\\pi \\Rightarrow k = 4{,}5$."
+}
+  ]
+};
+const cd2Topic = TOPICS_DATA.find((t) => t.id === "cd-2");
+if (cd2Topic) {
+  cd2Topic.examples.push(...ADVANCED_CD2_CONTENT.examples);
+  cd2Topic.practice.push(...ADVANCED_CD2_CONTENT.practice);
+}
