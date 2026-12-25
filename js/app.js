@@ -27,8 +27,8 @@ function safeSave(key, value) {
 const state = {
   activeTab: "topics", // 'topics' | 'exams'
   selectedGrade: "all", // 'all' | 'Lớp 12' | 'Lớp 11' | 'Lớp 10'
-  selectedTopicId: "cd-13",
-  topicSubTab: "theory", // 'theory' | 'examples' | 'practice'
+  selectedTopicId: "cd-1",
+  topicSubTab: "practice", // 'theory' | 'examples' | 'practice'
   topicProgress: safeLoad(STORAGE_KEYS.TOPIC_PROGRESS, {}),
   topicDraftAnswers: {},
 
@@ -334,7 +334,13 @@ function renderTopicSubTabContent(topic) {
           <div class="rounded-xl border border-slate-200 overflow-hidden">
             <div class="bg-indigo-50/70 px-4 py-3 border-b border-indigo-100 flex items-center justify-between">
               <h4 class="font-bold text-indigo-900 text-sm sm:text-base">${escapeHtml(ex.title)}</h4>
-              <span class="text-xs font-semibold text-indigo-600 bg-white px-2.5 py-0.5 rounded-full border border-indigo-100">Dạng ${idx + 1}</span>
+              <span class="shrink-0 text-xs font-bold px-2.5 py-0.5 rounded-full border ${
+                ex.level === "Vận dụng"
+                  ? "bg-rose-50 text-rose-700 border-rose-200"
+                  : ex.level === "Thông hiểu"
+                    ? "bg-amber-50 text-amber-700 border-amber-200"
+                    : "bg-emerald-50 text-emerald-700 border-emerald-200"
+              }">${escapeHtml(ex.level || "Thông hiểu")}</span>
             </div>
             <div class="p-4 sm:p-5 space-y-3">
               <div class="text-sm font-medium text-slate-900 math-box">${escapeHtml(ex.problem)}</div>
@@ -378,7 +384,9 @@ function renderTopicSubTabContent(topic) {
           } p-4 sm:p-5 space-y-3.5">
             <div class="flex items-start justify-between gap-3">
               <div class="font-semibold text-slate-900 text-sm sm:text-base math-box">
-                <span class="inline-block px-2 py-0.5 rounded-md bg-indigo-100 text-indigo-700 text-xs font-bold mr-1.5">Câu ${idx + 1}</span>
+                <span class="inline-block px-2 py-0.5 rounded-md bg-indigo-100 text-indigo-700 text-xs font-bold mr-1">Câu ${idx + 1}</span><span class="inline-block text-xs font-bold mr-1.5 ${
+                  q.level === "Vận dụng" ? "text-rose-600" : q.level === "Thông hiểu" ? "text-amber-700" : "text-emerald-700"
+                }">(${escapeHtml(q.level || "Thông hiểu")})</span>
                 ${escapeHtml(q.question)}
               </div>
               ${saved ? `
