@@ -27,8 +27,8 @@ function safeSave(key, value) {
 const state = {
   activeTab: "topics", // 'topics' | 'exams'
   selectedGrade: "all", // 'all' | 'Lớp 12' | 'Lớp 11' | 'Lớp 10'
-  selectedTopicId: "cd-2",
-  topicSubTab: "theory", // 'theory' | 'examples' | 'practice'
+  selectedTopicId: "cd-4",
+  topicSubTab: "practice", // 'theory' | 'examples' | 'practice'
   topicProgress: safeLoad(STORAGE_KEYS.TOPIC_PROGRESS, {}),
   topicDraftAnswers: {},
 
@@ -335,6 +335,7 @@ function renderTopicSubTabContent(topic) {
             </div>
             <div class="p-4 sm:p-5 space-y-3">
               <div class="text-sm font-medium text-slate-900 math-box">${escapeHtml(ex.problem)}</div>
+              ${ex.visualHtml || ""}
               <div class="rounded-xl bg-emerald-50/70 border border-emerald-200 p-3.5 text-sm text-slate-700">
                 <div class="text-xs font-bold uppercase tracking-wider text-emerald-700 mb-1 flex items-center gap-1.5">
                   <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Lời giải chuẩn hóa
@@ -383,6 +384,8 @@ function renderTopicSubTabContent(topic) {
                 }">${saved.isCorrect ? "Chính xác" : "Chưa đúng"}</span>
               ` : ""}
             </div>
+
+            ${q.visualHtml || ""}
 
             ${q.type === "mcq" ? `
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">

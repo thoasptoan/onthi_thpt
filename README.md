@@ -1,7 +1,7 @@
 # ÔnThi THPT AI — Hệ thống Ôn tập & Thi thử TN THPT chuẩn GDPT 2018
 
 Dự án web tĩnh (HTML/CSS/JS + KaTeX chuẩn Toán Việt Nam) gồm 2 phần chính:
-- **Chuyên đề ôn tập (12 chuyên đề xuyên suốt Lớp 10, 11, 12)**: 4 chuyên đề Lớp 12 (Chuyên đề 2 Tích phân đã bổ sung thêm các ví dụ và bài tập nâng cao chuẩn đề 2025–2026), 4 chuyên đề Lớp 11 và 4 chuyên đề Lớp 10 (93 ví dụ minh họa và 106 bài tập luyện tập có lời giải chi tiết).
+- **Chuyên đề ôn tập (12 chuyên đề xuyên suốt Lớp 10, 11, 12)**: 4 chuyên đề Lớp 12 (Chuyên đề 2 Tích phân có 11 hình vẽ SVG vận dụng 2025–2026; Chuyên đề 4 Xác suất bổ sung 8 ví dụ & 8 bài tập nâng cao dấu hiệu chia hết), 4 chuyên đề Lớp 11 và 4 chuyên đề Lớp 10 (101 ví dụ minh họa và 114 bài tập luyện tập có lời giải chi tiết).
 - **Đề thi tốt nghiệp**: Đề chính thức TN THPT 2026 Lần 2 (Mã đề 0110), Đề chính thức TN THPT 2026 (Mã đề 0101) và 2 đề luyện tập chuẩn 2025 có đồng hồ đếm ngược, tự động chấm điểm và lời giải chi tiết.
 
 ## Cấu trúc thư mục
