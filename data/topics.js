@@ -967,7 +967,7 @@ TOPICS_DATA.forEach((topic) => {
   }
 });
 
-// Bổ sung 7 chuyên đề trọng tâm Lớp 11 và Lớp 10
+// Bổ sung 8 chuyên đề trọng tâm Lớp 11 và Lớp 10
 const TOPICS_GRADE_10_11 = [
   {
 "id": "cd-5",
@@ -1729,59 +1729,59 @@ const TOPICS_GRADE_10_11 = [
 "id": "cd-11",
 "grade": "Lớp 10",
 "code": "Chuyên đề 11",
-"title": "Hàm số bậc hai, Hệ thức lượng & Tọa độ mặt phẳng Oxy",
-"level": "Lớp 10 • Nền tảng thiết yếu",
-"summary": "Đỉnh parabol và dấu tam thức bậc hai; định lí côsin, định lí sin, diện tích tam giác; phương trình đường thẳng, đường tròn và elip trong mặt phẳng $Oxy$.",
+"title": "Hàm số, Hàm số bậc hai và Dấu tam thức bậc hai",
+"level": "Lớp 10 • Trọng tâm đại số",
+"summary": "Tìm tập xác định, xét tính đồng biến – nghịch biến, khảo sát hàm số bậc hai (parabol), xét dấu tam thức bậc hai và giải bất phương trình bậc hai, phương trình quy về bậc hai.",
 "theory": [
   {
-    "heading": "1. Hàm số bậc hai $y = ax^2 + bx + c \\ (a \\neq 0)$",
+    "heading": "1. Khái niệm hàm số & Tập xác định",
     "points": [
-      "Tọa độ đỉnh parabol: $I\\left(-\\dfrac{b}{2a}; -\\dfrac{\\Delta}{4a}\\right)$, trục đối xứng $x = -\\dfrac{b}{2a}$.",
-      "Nếu $a > 0$: bề lõm quay lên, đạt GTNN tại đỉnh; nếu $a < 0$: bề lõm quay xuống, đạt GTLN tại đỉnh."
+      "Điều kiện xác định thường gặp: mẫu số khác $0$; biểu thức dưới dấu căn bậc hai lớn hơn hoặc bằng $0$ ($\\sqrt{A}$ xác định khi $A \\geqslant 0$; $\\dfrac{1}{\\sqrt{A}}$ xác định khi $A > 0$).",
+      "Hàm số đồng biến trên $(a; b)$ nếu với mọi $x_1 < x_2 \\in (a; b)$ ta có $f(x_1) < f(x_2)$; nghịch biến nếu $f(x_1) > f(x_2)$."
     ]
   },
   {
-    "heading": "2. Hệ thức lượng trong tam giác $ABC$",
+    "heading": "2. Hàm số bậc hai $y = ax^2 + bx + c \\ (a \\neq 0)$",
     "points": [
-      "Định lí côsin: $a^2 = b^2 + c^2 - 2bc\\cos A$.",
-      "Định lí sin: $\\dfrac{a}{\\sin A} = \\dfrac{b}{\\sin B} = \\dfrac{c}{\\sin C} = 2R$.",
-      "Diện tích tam giác: $S = \\dfrac{1}{2}bc\\sin A = \\sqrt{p(p-a)(p-b)(p-c)}$ (Heron)."
+      "Đồ thị là đường parabol có tọa độ đỉnh $I\\left(-\\dfrac{b}{2a}; -\\dfrac{\\Delta}{4a}\\right)$ và trục đối xứng $x = -\\dfrac{b}{2a}$.",
+      "Nếu $a > 0$: bề lõm hướng lên, hàm số nghịch biến trên $\\left(-\\infty; -\\dfrac{b}{2a}\\right)$, đồng biến trên $\\left(-\\dfrac{b}{2a}; +\\infty\\right)$, đạt GTNN tại đỉnh.",
+      "Nếu $a < 0$: bề lõm hướng xuống, hàm số đồng biến trên $\\left(-\\infty; -\\dfrac{b}{2a}\\right)$, nghịch biến trên $\\left(-\\dfrac{b}{2a}; +\\infty\\right)$, đạt GTLN tại đỉnh."
     ]
   },
   {
-    "heading": "3. Phương trình đường thẳng, đường tròn & elip trong $Oxy$",
+    "heading": "3. Dấu tam thức bậc hai & Phương trình quy về bậc hai",
     "points": [
-      "Đường thẳng $ax + by + c = 0$ có VTPT $\\vec{n} = (a; b)$; khoảng cách từ $M(x_0; y_0)$ đến đường thẳng là $d = \\dfrac{|ax_0 + by_0 + c|}{\\sqrt{a^2 + b^2}}$.",
-      "Đường tròn tâm $I(a; b)$ bán kính $R$: $(x - a)^2 + (y - b)^2 = R^2$.",
-      "Elip chính tắc: $\\dfrac{x^2}{a^2} + \\dfrac{y^2}{b^2} = 1 \\ (a > b > 0)$, trục lớn $2a$, trục nhỏ $2b$, tiêu cự $2c$ với $c^2 = a^2 - b^2$."
+      "Xét $f(x) = ax^2 + bx + c \\ (a \\neq 0)$ có $\\Delta = b^2 - 4ac$: nếu $\\Delta < 0$ thì $f(x)$ luôn cùng dấu với $a$; nếu $\\Delta = 0$ thì $f(x)$ cùng dấu với $a$ với mọi $x \\neq -\\dfrac{b}{2a}$.",
+      "Nếu $\\Delta > 0$ ($f(x)$ có hai nghiệm $x_1 < x_2$): quy tắc <b>trong trái – ngoài cùng</b> ($f(x)$ trái dấu với $a$ trên $(x_1; x_2)$ và cùng dấu với $a$ ngoài đoạn $[x_1; x_2]$).",
+      "Giải $\\sqrt{A} = B \\Leftrightarrow \\begin{cases} B \\geqslant 0 \\\\ A = B^2 \\end{cases}$ và $\\sqrt{A} = \\sqrt{B} \\Leftrightarrow \\begin{cases} A \\geqslant 0 \\ (\\text{hoặc } B \\geqslant 0) \\\\ A = B \\end{cases}$."
     ]
   }
 ],
 "examples": [
   {
-    "title": "Ví dụ 1: Tìm tọa độ đỉnh của parabol",
-    "problem": "Tìm tọa độ đỉnh của parabol $y = x^2 - 4x + 7$.",
-    "solution": "Hoành độ đỉnh $x_I = -\\dfrac{-4}{2\\cdot 1} = 2$, tung độ $y_I = 2^2 - 4(2) + 7 = 3$. Vậy đỉnh $I(2; 3)$."
+    "title": "Ví dụ 1: Tìm tập xác định của hàm số",
+    "problem": "Tìm tập xác định của hàm số $y = \\dfrac{\\sqrt{x + 2}}{x - 3}$.",
+    "solution": "Điều kiện xác định: $\\begin{cases} x + 2 \\geqslant 0 \\\\ x - 3 \\neq 0 \\end{cases} \\Leftrightarrow \\begin{cases} x \\geqslant -2 \\\\ x \\neq 3 \\end{cases}$.<br>Vậy tập xác định $D = [-2; +\\infty) \\setminus \\{3\\}$."
   },
   {
-    "title": "Ví dụ 2: Tính cạnh tam giác bằng định lí côsin",
-    "problem": "Cho tam giác $ABC$ có $b = 3, c = 5$ và $\\widehat{A} = 60^\\circ$. Tính độ dài cạnh $a$.",
-    "solution": "$a^2 = 3^2 + 5^2 - 2\\cdot 3\\cdot 5\\cos 60^\\circ = 9 + 25 - 15 = 19 \\Rightarrow a = \\sqrt{19}$."
+    "title": "Ví dụ 2: Tìm tọa độ đỉnh và khoảng đồng biến của parabol",
+    "problem": "Tìm tọa độ đỉnh và khoảng đồng biến của hàm số $y = x^2 - 4x + 7$.",
+    "solution": "Hoành độ đỉnh $x_I = -\\dfrac{-4}{2\\cdot 1} = 2$, tung độ $y_I = 2^2 - 4(2) + 7 = 3 \\Rightarrow$ đỉnh $I(2; 3)$.<br>Vì $a = 1 > 0$ nên hàm số đồng biến trên khoảng $(2; +\\infty)$."
   },
   {
-    "title": "Ví dụ 3: Tính diện tích tam giác",
-    "problem": "Tính diện tích tam giác $ABC$ biết $AB = 4, AC = 6$ và $\\widehat{A} = 30^\\circ$.",
-    "solution": "$S = \\dfrac{1}{2}\\cdot AB\\cdot AC\\cdot\\sin A = \\dfrac{1}{2}\\cdot 4\\cdot 6\\cdot\\dfrac{1}{2} = 6$."
+    "title": "Ví dụ 3: Xác định hàm số bậc hai đi qua điểm cho trước",
+    "problem": "Tìm parabol $(P): y = ax^2 + bx + 2$ biết $(P)$ có trục đối xứng $x = 1$ và đi qua điểm $A(1; 1)$.",
+    "solution": "Trục đối xứng $x = 1 \\Rightarrow -\\dfrac{b}{2a} = 1 \\Leftrightarrow b = -2a$.<br>Đi qua $A(1; 1) \\Rightarrow a + b + 2 = 1 \\Leftrightarrow a - 2a = -1 \\Leftrightarrow a = 1 \\Rightarrow b = -2$.<br><b>Kết luận:</b> Parabol cần tìm là $y = x^2 - 2x + 2$."
   },
   {
-    "title": "Ví dụ 4: Khoảng cách từ điểm đến đường thẳng trong Oxy",
-    "problem": "Tính khoảng cách từ $M(1; 2)$ đến đường thẳng $\\Delta: 3x + 4y - 1 = 0$.",
-    "solution": "$d(M, \\Delta) = \\dfrac{|3(1) + 4(2) - 1|}{\\sqrt{3^2 + 4^2}} = \\dfrac{10}{5} = 2$."
+    "title": "Ví dụ 4: Giải bất phương trình bậc hai một ẩn",
+    "problem": "Giải bất phương trình $x^2 - 3x - 4 > 0$.",
+    "solution": "Tam thức $x^2 - 3x - 4$ có $a = 1 > 0$ và hai nghiệm $x_1 = -1;\\ x_2 = 4$.<br>Áp dụng quy tắc trong trái – ngoài cùng, tập nghiệm là $S = (-\\infty; -1) \\cup (4; +\\infty)$."
   },
   {
-    "title": "Ví dụ 5: Xác định trục lớn, trục nhỏ của elip",
-    "problem": "Cho elip $(E): \\dfrac{x^2}{25} + \\dfrac{y^2}{9} = 1$. Tìm độ dài trục lớn, trục nhỏ và tiêu cự.",
-    "solution": "Ta có $a = 5, b = 3 \\Rightarrow c = \\sqrt{25 - 9} = 4$.<br>Độ dài trục lớn $2a = 10$, trục nhỏ $2b = 6$, tiêu cự $2c = 8$."
+    "title": "Ví dụ 5: Giải phương trình chứa căn quy về bậc hai",
+    "problem": "Giải phương trình $\\sqrt{x^2 + 2x + 4} = x + 2$.",
+    "solution": "Điều kiện $x + 2 \\geqslant 0 \\Leftrightarrow x \\geqslant -2$.<br>Bình phương hai vế: $x^2 + 2x + 4 = x^2 + 4x + 4 \\Leftrightarrow 2x = 0 \\Leftrightarrow x = 0$ (thỏa mãn điều kiện). Vậy nghiệm là $x = 0$."
   }
 ],
 "practice": [
@@ -1801,15 +1801,15 @@ const TOPICS_GRADE_10_11 = [
   {
     "id": "cd11-p2",
     "type": "mcq",
-    "question": "Trong mặt phẳng $Oxy$, đường tròn $(x + 2)^2 + (y - 3)^2 = 16$ có tâm $I$ và bán kính $R$ là:",
+    "question": "Tập xác định của hàm số $y = \\sqrt{2x - 6}$ là:",
     "options": [
-      "$I(-2; 3),\\ R = 4$",
-      "$I(2; -3),\\ R = 4$",
-      "$I(-2; 3),\\ R = 16$",
-      "$I(2; -3),\\ R = 16$"
+      "$[3; +\\infty)$",
+      "$(3; +\\infty)$",
+      "$(-\\infty; 3]$",
+      "$\\mathbb{R} \\setminus \\{3\\}$"
     ],
     "answer": 0,
-    "explanation": "Tâm $I(-2; 3)$ và bán kính $R = \\sqrt{16} = 4$."
+    "explanation": "Điều kiện xác định: $2x - 6 \\geqslant 0 \\Leftrightarrow x \\geqslant 3$, suy ra $D = [3; +\\infty)$."
   },
   {
     "id": "cd11-p3",
@@ -1827,6 +1827,107 @@ const TOPICS_GRADE_10_11 = [
   {
     "id": "cd11-p4",
     "type": "mcq",
+    "question": "Hàm số $y = -x^2 + 4x - 1$ đồng biến trên khoảng nào dưới đây?",
+    "options": [
+      "$(2; +\\infty)$",
+      "$(-\\infty; 2)$",
+      "$(-\\infty; -2)$",
+      "$(-2; +\\infty)$"
+    ],
+    "answer": 1,
+    "explanation": "Hoành độ đỉnh $x_I = -\\dfrac{4}{2(-1)} = 2$. Vì $a = -1 < 0$ nên hàm số đồng biến trên $(-\\infty; 2)$."
+  },
+  {
+    "id": "cd11-p5",
+    "type": "short",
+    "question": "Tìm giá trị nhỏ nhất của hàm số $y = x^2 - 6x + 11$ trên $\\mathbb{R}$.",
+    "answer": "2",
+    "explanation": "Hoành độ đỉnh $x_I = 3$ và $a = 1 > 0$ nên hàm số đạt GTNN tại $x = 3$: $y_{\\min} = 3^2 - 6(3) + 11 = 2$."
+  },
+  {
+    "id": "cd11-p6",
+    "type": "short",
+    "question": "Tính tổng các nghiệm của phương trình $\\sqrt{2x^2 - 3x + 5} = x + 1$.",
+    "answer": "5",
+    "explanation": "Điều kiện $x \\geqslant -1$. Bình phương hai vế: $2x^2 - 3x + 5 = x^2 + 2x + 1 \\Leftrightarrow x^2 - 5x + 4 = 0 \\Leftrightarrow x = 1$ hoặc $x = 4$ (cả hai đều thỏa mãn). Tổng các nghiệm bằng $1 + 4 = 5$."
+  }
+]
+  },
+  {
+"id": "cd-12",
+"grade": "Lớp 10",
+"code": "Chuyên đề 12",
+"title": "Hệ thức lượng trong tam giác & Tọa độ mặt phẳng Oxy",
+"level": "Lớp 10 • Hình học nền tảng",
+"summary": "Định lí côsin, định lí sin, các công thức diện tích tam giác và phương trình đường thẳng, đường tròn, elip trong mặt phẳng tọa độ $Oxy$.",
+"theory": [
+  {
+    "heading": "1. Hệ thức lượng trong tam giác $ABC$",
+    "points": [
+      "Định lí côsin: $a^2 = b^2 + c^2 - 2bc\\cos A$.",
+      "Định lí sin: $\\dfrac{a}{\\sin A} = \\dfrac{b}{\\sin B} = \\dfrac{c}{\\sin C} = 2R$.",
+      "Diện tích tam giác: $S = \\dfrac{1}{2}bc\\sin A = \\sqrt{p(p - a)(p - b)(p - c)}$ (công thức Heron)."
+    ]
+  },
+  {
+    "heading": "2. Phương trình đường thẳng trong mặt phẳng $Oxy$",
+    "points": [
+      "Phương trình tổng quát $ax + by + c = 0$ có vectơ pháp tuyến $\\vec{n} = (a; b)$ và vectơ chỉ phương $\\vec{u} = (-b; a)$.",
+      "Khoảng cách từ điểm $M(x_0; y_0)$ đến đường thẳng $\\Delta: ax + by + c = 0$ là $d(M, \\Delta) = \\dfrac{|ax_0 + by_0 + c|}{\\sqrt{a^2 + b^2}}$."
+    ]
+  },
+  {
+    "heading": "3. Phương trình đường tròn & Elip chính tắc",
+    "points": [
+      "Đường tròn tâm $I(a; b)$ bán kính $R$: $(x - a)^2 + (y - b)^2 = R^2$.",
+      "Elip chính tắc: $\\dfrac{x^2}{a^2} + \\dfrac{y^2}{b^2} = 1 \\ (a > b > 0)$, trục lớn $2a$, trục nhỏ $2b$, tiêu cự $2c$ với $c^2 = a^2 - b^2$."
+    ]
+  }
+],
+"examples": [
+  {
+    "title": "Ví dụ 1: Tính cạnh tam giác bằng định lí côsin",
+    "problem": "Cho tam giác $ABC$ có $b = 3, c = 5$ và $\\widehat{A} = 60^\\circ$. Tính độ dài cạnh $a$.",
+    "solution": "$a^2 = 3^2 + 5^2 - 2\\cdot 3\\cdot 5\\cos 60^\\circ = 9 + 25 - 15 = 19 \\Rightarrow a = \\sqrt{19}$."
+  },
+  {
+    "title": "Ví dụ 2: Tính diện tích tam giác",
+    "problem": "Tính diện tích tam giác $ABC$ biết $AB = 4, AC = 6$ và $\\widehat{A} = 30^\\circ$.",
+    "solution": "$S = \\dfrac{1}{2}\\cdot AB\\cdot AC\\cdot\\sin A = \\dfrac{1}{2}\\cdot 4\\cdot 6\\cdot\\dfrac{1}{2} = 6$."
+  },
+  {
+    "title": "Ví dụ 3: Viết phương trình đường thẳng qua 1 điểm biết VTPT",
+    "problem": "Viết phương trình tổng quát của đường thẳng $d$ đi qua $A(1; -2)$ và có VTPT $\\vec{n} = (3; 4)$.",
+    "solution": "$d: 3(x - 1) + 4(y + 2) = 0 \\Leftrightarrow 3x + 4y + 5 = 0$."
+  },
+  {
+    "title": "Ví dụ 4: Khoảng cách từ điểm đến đường thẳng trong Oxy",
+    "problem": "Tính khoảng cách từ $M(1; 2)$ đến đường thẳng $\\Delta: 3x + 4y - 1 = 0$.",
+    "solution": "$d(M, \\Delta) = \\dfrac{|3(1) + 4(2) - 1|}{\\sqrt{3^2 + 4^2}} = \\dfrac{10}{5} = 2$."
+  },
+  {
+    "title": "Ví dụ 5: Xác định trục lớn, trục nhỏ, tiêu cự của elip",
+    "problem": "Cho elip $(E): \\dfrac{x^2}{25} + \\dfrac{y^2}{9} = 1$. Tìm độ dài trục lớn, trục nhỏ và tiêu cự.",
+    "solution": "Ta có $a = 5, b = 3 \\Rightarrow c = \\sqrt{25 - 9} = 4$.<br>Độ dài trục lớn $2a = 10$, trục nhỏ $2b = 6$, tiêu cự $2c = 8$."
+  }
+],
+"practice": [
+  {
+    "id": "cd12-p1",
+    "type": "mcq",
+    "question": "Trong mặt phẳng $Oxy$, đường tròn $(x + 2)^2 + (y - 3)^2 = 16$ có tâm $I$ và bán kính $R$ là:",
+    "options": [
+      "$I(-2; 3),\\ R = 4$",
+      "$I(2; -3),\\ R = 4$",
+      "$I(-2; 3),\\ R = 16$",
+      "$I(2; -3),\\ R = 16$"
+    ],
+    "answer": 0,
+    "explanation": "Tâm $I(-2; 3)$ và bán kính $R = \\sqrt{16} = 4$."
+  },
+  {
+    "id": "cd12-p2",
+    "type": "mcq",
     "question": "Cho tam giác $ABC$ có $a = 6$ và $\\widehat{A} = 30^\\circ$. Bán kính đường tròn ngoại tiếp $R$ của tam giác $ABC$ bằng:",
     "options": [
       "$6$",
@@ -1838,14 +1939,40 @@ const TOPICS_GRADE_10_11 = [
     "explanation": "Theo định lí sin: $2R = \\dfrac{a}{\\sin A} = \\dfrac{6}{1/2} = 12 \\Rightarrow R = 6$."
   },
   {
-    "id": "cd11-p5",
+    "id": "cd12-p3",
+    "type": "mcq",
+    "question": "Đường thẳng $d: 2x - 5y + 7 = 0$ có một vectơ pháp tuyến là:",
+    "options": [
+      "$(2; 5)$",
+      "$(5; 2)$",
+      "$(2; -5)$",
+      "$(-5; 2)$"
+    ],
+    "answer": 2,
+    "explanation": "Đọc trực tiếp hệ số của $x$ và $y$: $\\vec{n} = (2; -5)$."
+  },
+  {
+    "id": "cd12-p4",
+    "type": "mcq",
+    "question": "Cho tam giác $ABC$ có $AB = 4, AC = 5$ và $\\widehat{A} = 60^\\circ$. Diện tích tam giác $ABC$ bằng:",
+    "options": [
+      "$10\\sqrt{3}$",
+      "$5\\sqrt{3}$",
+      "$10$",
+      "$5$"
+    ],
+    "answer": 1,
+    "explanation": "$S = \\dfrac{1}{2}\\cdot AB\\cdot AC\\cdot\\sin 60^\\circ = \\dfrac{1}{2}\\cdot 4\\cdot 5\\cdot\\dfrac{\\sqrt{3}}{2} = 5\\sqrt{3}$."
+  },
+  {
+    "id": "cd12-p5",
     "type": "short",
     "question": "Tính khoảng cách từ gốc tọa độ $O(0; 0)$ đến đường thẳng $d: 6x - 8y + 20 = 0$.",
     "answer": "2",
     "explanation": "$d(O, d) = \\dfrac{|20|}{\\sqrt{6^2 + (-8)^2}} = \\dfrac{20}{10} = 2$."
   },
   {
-    "id": "cd11-p6",
+    "id": "cd12-p6",
     "type": "short",
     "question": "Cho elip $(E): \\dfrac{x^2}{16} + \\dfrac{y^2}{7} = 1$. Độ dài tiêu cự của elip $(E)$ bằng bao nhiêu?",
     "answer": "6",
