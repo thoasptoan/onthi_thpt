@@ -183,7 +183,7 @@ function renderTopicsView(root) {
         <!-- Sidebar Topic List -->
         <aside class="lg:col-span-4 space-y-3">
           <div class="flex flex-wrap items-center gap-1.5 bg-white p-1.5 rounded-xl border border-slate-200">
-            ${["all", "Lớp 12", "Lớp 11", "Lớp 10"].map((g) => {
+            ${["all", "Lớp 12", "Lớp 11", "Lớp 10", "Thống kê"].map((g) => {
               const active = state.selectedGrade === g;
               const label = g === "all" ? `Tất cả (${TOPICS_DATA.length})` : `${g} (${TOPICS_DATA.filter((x) => matchGrade(x, g)).length})`;
               return `<button data-grade="${g}" class="grade-filter-btn flex-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold transition whitespace-nowrap ${
@@ -211,7 +211,7 @@ function renderTopicsView(root) {
                 }">
                   <div class="flex items-center justify-between gap-2 mb-1">
                     <div class="flex items-center gap-1.5">
-                      <span class="text-[11px] font-bold px-2 py-0.5 rounded-full ${gradeBadge}">${escapeHtml(t.grade)}</span>
+                      <span class="text-[11px] font-bold px-2 py-0.5 rounded-full ${gradeBadge}">${escapeHtml(t.grade === "Thống kê" ? "Thống kê 10–12" : t.grade)}</span>
                       <span class="text-xs font-bold ${isSelected ? "text-indigo-600" : "text-slate-500"}">${escapeHtml(t.code)}</span>
                     </div>
                     <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full ${
@@ -232,7 +232,7 @@ function renderTopicsView(root) {
         <section class="lg:col-span-8 bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
           <div class="p-5 sm:p-6 border-b border-slate-200">
             <div class="flex flex-wrap items-center gap-2 mb-2">
-              <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-slate-900 text-white">${escapeHtml(currentTopic.grade)}</span>
+              <span class="text-xs font-bold px-2.5 py-1 rounded-full ${currentTopic.grade === "Thống kê" ? "bg-purple-700" : "bg-slate-900"} text-white">${escapeHtml(currentTopic.grade === "Thống kê" ? "Thống kê 10–11–12" : currentTopic.grade)}</span>
               <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700">${escapeHtml(currentTopic.code)}</span>
               <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-amber-50 text-amber-700">${escapeHtml(currentTopic.level)}</span>
             </div>
